@@ -33,11 +33,11 @@ export default function VideoGallery() {
         { id: 9, title: "Wholesale Delivery Logistics", category: "Standards", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.38.jpeg", videoUrl: "https://youtube.com/embed/xBE50uzr1zo" },
         { id: 10, title: "Wholesale Delivery Logistics", category: "Standards", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/PJGYH_y2qDk" },
         { id: 11, title: "Wholesale Delivery Logistics", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/xinmaar7cEw" },
-        { id: 12, title: "Wholesale Delivery Logistics", category: "Standards", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/W0U899Q_9gc" },
+        { id: 12, title: "Wholesale Delivery Logistics", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/W0U899Q_9gc" },
         { id: 13, title: "Wholesale Delivery Logistics", category: "Crops", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/lu885yx08cY" },
-        { id: 14, title: "Wholesale Delivery Logistics", category: "Crops", thumbnail: "/dsfassets/images/livestock/LivestockImg12.jpeg", videoUrl: "https://youtube.com/embed/nOW9vW5ycIg" },
-        { id: 15, title: "Wholesale Delivery Logistics", category: "Standards", thumbnail: "/dsfassets/images/livestock/LivestockImg14.jpeg", videoUrl: "https://youtube.com/embed/aamViZ-Ombg" },
-        { id: 16, title: "Wholesale Delivery Logistics", category: "Standards", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.38.jpeg", videoUrl: "https://youtube.com/embed/IqzACyxQCV0" },
+        { id: 14, title: "Wholesale Delivery Logistics", category: "Livestock", thumbnail: "/dsfassets/images/livestock/LivestockImg12.jpeg", videoUrl: "https://youtube.com/embed/nOW9vW5ycIg" },
+        { id: 15, title: "Wholesale Delivery Logistics", category: "Livestock", thumbnail: "/dsfassets/images/livestock/LivestockImg14.jpeg", videoUrl: "https://youtube.com/embed/aamViZ-Ombg" },
+        { id: 16, title: "Wholesale Delivery Logistics", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.38.jpeg", videoUrl: "https://youtube.com/embed/IqzACyxQCV0" },
     ];
 
     // Framer motion variants for the staggered grid

@@ -5,42 +5,109 @@ import { motion } from "framer-motion";
 import {
     FaUsers, FaUserTie, FaBuilding, FaShoppingCart,
     FaFileInvoiceDollar, FaBullhorn, FaIndustry,
-    FaCheckCircle, FaVideo, FaUsersCog, FaBoxes
+    FaCheckCircle, FaUsersCog, FaWarehouse, FaTruck
 } from "react-icons/fa";
 
 export default function OrganizationalStructure() {
-    // Departments updated to exactly match your provided organizational structure
-    const departments = [
-        { name: "Administration", desc: "Overseeing day-to-day farm operations and strategic planning.", icon: <FaBuilding /> },
-        { name: "Procurement & Logistics", desc: "Sourcing premium raw materials and managing supply chains.", icon: <FaShoppingCart /> },
-        { name: "Accounts", desc: "Managing financial health, payroll, and transparent reporting.", icon: <FaFileInvoiceDollar /> },
-        { name: "Sales / Marketing Department", desc: "Connecting our high-quality yields with the local market.", icon: <FaBullhorn /> },
-        { name: "Production", desc: "Driving the core cultivation and feed manufacturing processes.", icon: <FaIndustry /> },
-        { name: "Quality Department", desc: "Ensuring every product meets strict agricultural standards.", icon: <FaCheckCircle /> },
-        { name: "Media", desc: "Documenting and sharing the Dibanko story with the world.", icon: <FaVideo /> },
-        { name: "Human Resource Department", desc: "Supporting, training, and empowering our hardworking team.", icon: <FaUsersCog /> },
-        { name: "Warehouse & Logistics", desc: "Safely storing and routing our products for distribution.", icon: <FaBoxes /> },
+    // Structured by exact hierarchy levels
+    const level3 = [
+        { name: "Administration", desc: "Day-to-day operations and strategic planning.", icon: <FaBuilding /> },
+        { name: "Human Resources", desc: "Supporting, training, and empowering our team.", icon: <FaUsersCog /> },
+        { name: "Finance & Accounts", desc: "Managing financial health and payroll.", icon: <FaFileInvoiceDollar /> }
     ];
 
-    // Hierarchy flow animations
+    const level4 = [
+        { name: "Marketing, Ads & Media", desc: "Documenting our story and promoting the brand.", icon: <FaBullhorn /> },
+        { name: "Sales Department", desc: "Connecting our high-quality yields with the market.", icon: <FaShoppingCart /> }
+    ];
+
+    const level5 = [
+        { name: "Procurement & Logistics", desc: "Sourcing materials and managing supply chains.", icon: <FaTruck /> }
+    ];
+
+    const level6 = [
+        { name: "Quality Control", desc: "Ensuring every product meets strict standards.", icon: <FaCheckCircle /> }
+    ];
+
+    const level7 = [
+        { name: "Production", desc: "Driving cultivation and feed manufacturing.", icon: <FaIndustry /> },
+        { name: "Warehouse", desc: "Safely storing products for distribution.", icon: <FaWarehouse /> }
+    ];
+
+    // Animations
     const flowDownVariants = {
         hidden: { opacity: 0, y: -30, scale: 0.95 },
         visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
     };
 
-    // Staggered grid animations
     const deptVariants = {
         hidden: { opacity: 0, y: 30 },
         visible: (index: number) => ({
             opacity: 1,
             y: 0,
-            transition: {
-                delay: (index % 3) * 0.15,
-                duration: 0.6,
-                ease: [0.22, 1, 0.36, 1]
-            }
+            transition: { delay: (index % 3) * 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }
         })
     };
+
+    // Reusable Central Drop Connector
+    const Spacer = () => (
+        <div className="w-[2px] h-[40px] bg-[#5B8C51]/40 relative z-0">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#5B8C51] shadow-[0_0_8px_#5B8C51]"></div>
+        </div>
+    );
+
+    // Reusable Department Card Component
+    const DeptCard = ({ dept, index }: { dept: any, index: number }) => (
+        <motion.div
+            custom={index}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={deptVariants}
+            className="relative z-10 group bg-white rounded-2xl shadow-[0_5px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_rgba(91,140,81,0.15)] border border-gray-100 p-8 text-center h-full flex flex-col items-center justify-start transition-all duration-500 overflow-hidden cursor-default hover:-translate-y-1"
+        >
+            <div className="absolute inset-0 bg-gradient-to-br from-[#5B8C51] to-[#3a6332] opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
+            <div className="relative z-10 w-16 h-16 mb-5 bg-[#F9FCF8] group-hover:bg-white/20 text-[#5B8C51] group-hover:text-[#EDDD5E] rounded-full flex items-center justify-center text-2xl transition-all duration-500 group-hover:scale-110 shadow-sm">
+                {dept.icon}
+            </div>
+            <div className="relative z-10">
+                <h6 className="text-lg font-extrabold text-[#0A2803] group-hover:text-white transition-colors duration-300 mb-2">
+                    {dept.name}
+                </h6>
+                <p className="text-[#5C6672] group-hover:text-white/80 text-sm font-medium leading-relaxed transition-colors duration-300">
+                    {dept.desc}
+                </p>
+            </div>
+        </motion.div>
+    );
+
+    // Dynamic Row Renderer for Branching Logic
+    const renderRow = (departments: any[], gridColsClass: string, maxWidthClass: string, spanWidthClass: string = "") => (
+        <div className={`relative w-full ${maxWidthClass} z-0`}>
+            {/* Mobile-only central continuous line */}
+            <div className="absolute top-0 bottom-0 left-1/2 w-[2px] bg-[#5B8C51]/40 sm:hidden -z-10"></div>
+
+            {/* Desktop Horizontal Connecting Span (Only if > 1 item) */}
+            {departments.length > 1 && (
+                <div className={`hidden sm:block absolute top-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#5B8C51]/40 ${spanWidthClass} -z-10`}>
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#5B8C51] shadow-[0_0_8px_#5B8C51]"></div>
+                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#5B8C51] shadow-[0_0_8px_#5B8C51]"></div>
+                </div>
+            )}
+
+            <div className={`grid grid-cols-1 ${gridColsClass} gap-6 ${departments.length > 1 ? 'pt-0 sm:pt-[40px]' : ''}`}>
+                {departments.map((dept, i) => (
+                    <div key={dept.name} className="relative h-full py-4 sm:py-0">
+                        {/* Desktop Vertical Drop from Span to Card */}
+                        {departments.length > 1 && (
+                            <div className="hidden sm:block absolute -top-[40px] left-1/2 w-[2px] h-[40px] bg-[#5B8C51]/40 -z-10"></div>
+                        )}
+                        <DeptCard dept={dept} index={i} />
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
 
     return (
         <section className="relative py-20 md:py-32 bg-[#F9FCF8] overflow-hidden z-0">
@@ -68,9 +135,10 @@ export default function OrganizationalStructure() {
                     </h2>
                 </motion.div>
 
+                {/* THE ORGANIZATION TREE */}
                 <div className="flex flex-col items-center relative z-10">
 
-                    {/* LEVEL 1: Board of Director */}
+                    {/* LEVEL 1: Board of Directors */}
                     <motion.div
                         initial="hidden"
                         whileInView="visible"
@@ -85,19 +153,15 @@ export default function OrganizationalStructure() {
                                 <div className="w-20 h-20 mx-auto bg-[#EDDD5E]/10 group-hover:bg-[#EDDD5E] text-[#EDDD5E] group-hover:text-[#0A2803] rounded-full flex items-center justify-center text-4xl mb-5 transition-all duration-500 shadow-inner">
                                     <FaUsers />
                                 </div>
-                                <h4 className="text-2xl font-black text-[#0A2803] group-hover:text-[#5B8C51] transition-colors duration-300">Board of Director</h4>
+                                <h4 className="text-2xl font-black text-[#0A2803] group-hover:text-[#5B8C51] transition-colors duration-300">Board of Directors</h4>
                                 <p className="text-[#5C6672] text-sm mt-2 font-medium">Strategic Vision & Governance</p>
                             </div>
                         </div>
                     </motion.div>
 
-                    {/* Connector: Board to CEO */}
-                    <div className="w-[2px] h-[40px] bg-[#5B8C51]/40 relative">
-                        {/* Glowing dot */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#5B8C51] shadow-[0_0_8px_#5B8C51]"></div>
-                    </div>
+                    <Spacer />
 
-                    {/* LEVEL 2: Chief Executive Officer */}
+                    {/* LEVEL 2: CEO */}
                     <motion.div
                         initial="hidden"
                         whileInView="visible"
@@ -112,77 +176,37 @@ export default function OrganizationalStructure() {
                                 <div className="w-20 h-20 mx-auto bg-[#EDF2EC] group-hover:bg-[#5B8C51] text-[#5B8C51] group-hover:text-white rounded-full flex items-center justify-center text-4xl mb-5 transition-all duration-500 shadow-inner">
                                     <FaUserTie />
                                 </div>
-                                <h4 className="text-2xl font-black text-[#0A2803] group-hover:text-[#5B8C51] transition-colors duration-300">Chief Executive Officer</h4>
+                                <h4 className="text-2xl font-black text-[#0A2803] group-hover:text-[#5B8C51] transition-colors duration-300">CEO / Managing Director</h4>
                                 <p className="text-[#5C6672] text-sm mt-2 font-medium">Executive Execution & Operations</p>
                             </div>
                         </div>
                     </motion.div>
 
-                    {/* Connector: CEO Drop */}
-                    <div className="w-[2px] h-[40px] bg-[#5B8C51]/40 relative z-0"></div>
+                    <Spacer />
 
-                    {/* LEVEL 3: Department Grid & Horizontal Span Line */}
-                    <div className="relative w-full z-0">
+                    {/* LEVEL 3: Admin / HR / Finance */}
+                    {renderRow(level3, "sm:grid-cols-3", "max-w-5xl", "sm:w-[calc(66.666%+16px)]")}
 
-                        {/* 
-                            Mathematically precise horizontal connecting lines.
-                            These widths calculate perfectly to hit the exact center of the outer columns
-                            based on the Tailwind gap-x-6 (24px) spacing.
-                        */}
-                        <div className="hidden sm:block absolute top-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#5B8C51]/40 sm:w-[calc(50%+12px)] lg:w-[calc(66.666%+16px)]">
-                            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#5B8C51] shadow-[0_0_8px_#5B8C51]"></div>
-                            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#5B8C51] shadow-[0_0_8px_#5B8C51]"></div>
-                            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#5B8C51] shadow-[0_0_8px_#5B8C51]"></div>
-                        </div>
+                    <Spacer />
 
-                        {/* 
-                            The pt-[40px] gap ensures the cards sit below the horizontal line.
-                            Each card draws its own vertical line upward to meet it!
-                        */}
-                        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-[40px] pt-[40px]">
-                            {departments.map((dept, index) => (
-                                <motion.div
-                                    key={index}
-                                    custom={index}
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={{ once: true, margin: "-50px" }}
-                                    variants={deptVariants}
-                                    className="relative h-full z-0"
-                                >
-                                    {/* 
-                                        Continuous Vertical Bus Line:
-                                        Reaches up 40px to touch the horizontal span (or the card above it).
-                                        Goes all the way to 100% height, passing flawlessly behind the white card to form a continuous line down the column.
-                                    */}
-                                    <div className="absolute -top-[40px] left-1/2 w-[2px] h-[calc(100%+40px)] bg-[#5B8C51]/30 -z-10"></div>
+                    {/* LEVEL 4: Marketing / Sales */}
+                    {renderRow(level4, "sm:grid-cols-2", "max-w-3xl", "sm:w-[calc(50%+12px)]")}
 
-                                    <div className="relative z-10 group bg-white rounded-2xl shadow-[0_5px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_rgba(91,140,81,0.15)] border border-gray-100 p-8 text-center h-full flex flex-col items-center justify-start transition-all duration-500 overflow-hidden cursor-default hover:-translate-y-1">
+                    <Spacer />
 
-                                        {/* Hover Fill Background */}
-                                        <div className="absolute inset-0 bg-gradient-to-br from-[#5B8C51] to-[#3a6332] opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
+                    {/* LEVEL 5: Procurement & Logistics */}
+                    {renderRow(level5, "sm:grid-cols-1", "max-w-md")}
 
-                                        {/* Icon Container */}
-                                        <div className="relative z-10 w-16 h-16 mb-5 bg-[#F9FCF8] group-hover:bg-white/20 text-[#5B8C51] group-hover:text-[#EDDD5E] rounded-full flex items-center justify-center text-2xl transition-all duration-500 group-hover:scale-110 shadow-sm">
-                                            {dept.icon}
-                                        </div>
+                    <Spacer />
 
-                                        {/* Text Content */}
-                                        <div className="relative z-10">
-                                            <h6 className="text-lg font-extrabold text-[#0A2803] group-hover:text-white transition-colors duration-300 mb-2">
-                                                {dept.name}
-                                            </h6>
-                                            <p className="text-[#5C6672] group-hover:text-white/80 text-sm font-medium leading-relaxed transition-colors duration-300">
-                                                {dept.desc}
-                                            </p>
-                                        </div>
+                    {/* LEVEL 6: Quality Control */}
+                    {renderRow(level6, "sm:grid-cols-1", "max-w-md")}
 
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
+                    <Spacer />
 
-                    </div>
+                    {/* LEVEL 7: Production / Warehouse */}
+                    {renderRow(level7, "sm:grid-cols-2", "max-w-3xl", "sm:w-[calc(50%+12px)]")}
+
                 </div>
             </div>
         </section>

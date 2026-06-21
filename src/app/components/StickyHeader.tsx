@@ -19,9 +19,8 @@ export default function Header() {
 
     const navLinks = [
         { name: "Home", path: "/" },
-        { name: "Feed Production", path: "/#whatwedo" },
-        { name: "Products", path: "/#products" },
         { name: "Projects", path: "/#projects" },
+        { name: "Products", path: "https://shop.dibankofarms.com/shop" },
         { name: "Gallery", path: "/gallery" },
         { name: "Team", path: "/team" },
         { name: "About", path: "/about-us" },
