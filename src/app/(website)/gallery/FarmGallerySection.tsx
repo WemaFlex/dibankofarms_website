@@ -6,10 +6,10 @@ import { motion } from "framer-motion";
 import { FaLeaf } from "react-icons/fa";
 
 const galleryData = [
-    { id: 1, category: "Farm", title: "Healthy Chikect", image: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.42 (1).jpeg", link: "/gallery" },
+    { id: 3, category: "Farm", title: "Healthy Goat Herds", image: "/dsfassets/images/PHOTO-2026-07-04-15-08-53 2.jpg", link: "/gallery" },
+    { id: 1, category: "Farm", title: "Healthy Chicken", image: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.42 (1).jpeg", link: "/gallery" },
     { id: 2, category: "Farm", title: "Healthy Goat Herds", image: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.42.jpeg", link: "/gallery" },
-    { id: 3, category: "Farm", title: "Healthy Goat Herds", image: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.43.jpeg", link: "/gallery" },
-    { id: 4, category: "Farm", title: "Healthy Goat Herds", image: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.40.jpeg", link: "/gallery" },
+    { id: 4, category: "Farm", title: "Healthy Goat Herds", image: "/dsfassets/images/PHOTO-2026-06-25-22-02-13.jpg", link: "/gallery" },
     { id: 5, category: "Farm", title: "Healthy Goat Herds", image: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39.jpeg", link: "/gallery" },
     { id: 6, category: "Farm", title: "Healthy Goat Herds", image: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.38.jpeg", link: "/gallery" },
 ];
@@ -22,7 +22,7 @@ export default function FarmGallerySection() {
             opacity: 1,
             y: 0,
             transition: {
-                delay: (index % 3) * 0.15, // Creates a 1-2-3 left-to-right stagger effect
+                delay: (index % 3) * 0.15,
                 duration: 0.6,
                 ease: [0.22, 1, 0.36, 1]
             }

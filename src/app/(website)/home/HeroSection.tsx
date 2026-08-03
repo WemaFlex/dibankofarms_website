@@ -82,8 +82,11 @@ export default function HeroSection() {
                             <div>
                                 <div
                                     className="relative h-[620px] md:h-[780px] w-full bg-cover bg-top flex items-center justify-center text-center"
-                                    style={{ backgroundImage: "url('/dsfassets/Farm1Overlay.png')" }}
+                                    style={{ backgroundImage: "url('/dsfassets/images/PHOTO-2026-07-03-06-15-54 2.jpg')" }}
                                 >
+                                    {/* DARK OVERLAY LAYER TO DIM THE IMAGE */}
+                                    <div className="absolute inset-0 bg-black/50 z-0 pointer-events-none" />
+
                                     {/* Added balanced top and bottom padding extensions */}
                                     <div className="container mx-auto px-4 relative z-10 pt-24 pb-16 md:pt-28 md:pb-20">
                                         <div className="flex flex-col items-center">

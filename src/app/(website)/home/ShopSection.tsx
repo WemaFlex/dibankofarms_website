@@ -94,7 +94,7 @@ export default function ShopSection() {
 
                     {isLoading ? (
                         <div className="flex justify-center items-center py-20">
-                            <Spin size="large" tip="Loading featured products..." />
+                            <Spin size="large" description="Loading featured products..." />
                         </div>
                     ) : isError || products.length === 0 ? (
                         <div className="py-20 text-center">

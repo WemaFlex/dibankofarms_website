@@ -71,7 +71,7 @@ export default function ChooseUsSection() {
 
                         <div className="absolute top-0 left-0 w-[80%] h-[80%] rounded-[32px] overflow-hidden shadow-2xl z-10">
                             <Image
-                                src="/dsfassets/Farm2.png"
+                                src="/dsfassets/images/PHOTO-2026-06-25-22-02-13.jpg"
                                 alt="Dibanko Salifu Farming"
                                 fill
                                 className="object-cover"

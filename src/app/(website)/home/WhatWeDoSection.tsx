@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 const { Title, Paragraph } = Typography;
 
 const servicesData = [
-    { id: 1, title: "Crop Farming", description: "Cultivation of high-value crops including maize, ginger, cassava, and seasonal vegetables using modern irrigation.", image: "/dsfassets/CropFarming3.png", icon: <FaSeedling /> },
+    { id: 1, title: "Crop Farming", description: "Cultivation of high-value crops including maize, ginger, cassava, and seasonal vegetables using modern irrigation.", image: "/dsfassets/images/PHOTO-2026-07-04-15-08-54.jpg", icon: <FaSeedling /> },
     { id: 2, title: "Livestock Feed Production", description: "Formulating nutrient-dense, high-quality feed solutions tailored for poultry, ruminants, pigs, and rabbits.", image: "/dsfassets/JuncaoGrass.jpeg", icon: <FaPaw /> },
     { id: 3, title: "Feed Pellet Manufacturing", description: "Operating advanced milling systems to compress raw ingredients into highly digestible, low-waste feed pellets.", image: "/dsfassets/LivestockFeedProductSectionImg1.jpeg", icon: <FaCogs /> },
     { id: 4, title: "Raw Material Sourcing", description: "Ethically sourcing and processing high-quality agricultural raw materials to maintain a reliable supply chain.", image: "/dsfassets/Farm1.png", icon: <FaBoxes /> },

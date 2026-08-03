@@ -20,24 +20,25 @@ export default function VideoGallery() {
     }, [activeVideo]);
 
     const videos = [
-        { id: 1, title: "Dibanko Farm Overview", category: "Crops", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.43.jpeg", videoUrl: "https://youtube.com/embed/6tpWrNuQSwk?autoplay=1" },
-        { id: 2, title: "Strict Quality Control", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.43 (1).jpeg", videoUrl: "https://youtube.com/embed/JO5d9K659tg?autoplay=1" },
-        { id: 3, title: "Strict Quality Control", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.42.jpeg", videoUrl: "https://youtube.com/embed/DSPu_N_KOq8?autoplay=1" },
-        { id: 4, title: "Maize Harvest Season", category: "Crops", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.42 (1).jpeg", videoUrl: "https://youtube.com/embed/dYb5WHhqMkE?autoplay=1" },
-        { id: 5, title: "Maize Harvest Season", category: "Standards", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.41.jpeg", videoUrl: "https://youtube.com/embed/iyXX2FV4KGw?autoplay=1" },
-        { id: 6, title: "Strict Quality Control", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.41 (1).jpeg", videoUrl: "https://youtube.com/embed/txT3sub9AdM?autoplay=1" },
-        { id: 7, title: "Strict Quality Control", category: "Standards", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39.jpeg", videoUrl: "https://youtube.com/embed/KE5oAPwbJaE?autoplay=1" },
+        { id: 1, title: "Dibanko Farm Overview", category: "Intro", thumbnail: "/dsfassets/images/PHOTO-2026-06-25-22-02-13.jpg", videoUrl: "https://youtube.com/embed/oO1bqDBHZvg?autoplay=1" },
+        { id: 2, title: "Strict Quality Control", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.43 (1).jpeg", videoUrl: "https://youtube.com/embed/90c2kepZf6I?autoplay=1" },
+        { id: 3, title: "Strict Quality Control", category: "LiveStock", thumbnail: "/dsfassets/images/PHOTO-2026-07-03-07-01-39.jpg", videoUrl: "https://youtube.com/embed/vnw5K96nO8U?autoplay=1" },
+        { id: 4, title: "Maize Harvest Season", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.42 (1).jpeg", videoUrl: "https://youtube.com/embed/SIC9v7TmAkU?autoplay=1" },
+        { id: 5, title: "Maize Harvest Season", category: "Livestock", thumbnail: "/dsfassets/images/PHOTO-2026-07-03-06-15-54 2.jpg", videoUrl: "https://youtube.com/embed/Rnc_J404nCY?autoplay=1" },
+        { id: 6, title: "Strict Quality Control", category: "Feed Production", thumbnail: "/dsfassets/FactoryImage.jpeg", videoUrl: "https://youtube.com/embed/OclGu1rKmic?autoplay=1" },
+        { id: 7, title: "Strict Quality Control", category: "Livestock", thumbnail: "/dsfassets/images/PHOTO-2026-07-03-06-15-45.jpg", videoUrl: "https://youtube.com/embed/tp0ot7ZdjuY?autoplay=1" },
+        { id: 8, title: "Wholesale Delivery Logistics", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.40.jpeg", videoUrl: "https://youtube.com/embed/u3UWLCUFD7U?autoplay=1" },
+        { id: 9, title: "Wholesale Delivery Logistics", category: "Crops", thumbnail: "/dsfassets/images/PHOTO-2026-07-04-15-08-54.jpg", videoUrl: "https://youtube.com/embed/t0PERaVcOs4" },
 
-        { id: 8, title: "Wholesale Delivery Logistics", category: "Standards", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.40.jpeg", videoUrl: "https://youtube.com/embed/JAL6ybPKl-M?autoplay=1" },
+        // { id: 10, title: "Wholesale Delivery Logistics", category: "Standards", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/PJGYH_y2qDk" },
+        // { id: 11, title: "Wholesale Delivery Logistics", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/xinmaar7cEw" },
 
-        { id: 9, title: "Wholesale Delivery Logistics", category: "Standards", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.38.jpeg", videoUrl: "https://youtube.com/embed/xBE50uzr1zo" },
-        { id: 10, title: "Wholesale Delivery Logistics", category: "Standards", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/PJGYH_y2qDk" },
-        { id: 11, title: "Wholesale Delivery Logistics", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/xinmaar7cEw" },
-        { id: 12, title: "Wholesale Delivery Logistics", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/W0U899Q_9gc" },
-        { id: 13, title: "Wholesale Delivery Logistics", category: "Crops", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/lu885yx08cY" },
+        // { id: 12, title: "Wholesale Delivery Logistics", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.39 (1).jpeg", videoUrl: "https://youtube.com/embed/W0U899Q_9gc" },
+
+        { id: 13, title: "Wholesale Delivery Logistics", category: "Crops", thumbnail: "/dsfassets/images/PHOTO-2026-07-04-15-08-53.jpg", videoUrl: "https://youtube.com/embed/lu885yx08cY" },
         { id: 14, title: "Wholesale Delivery Logistics", category: "Livestock", thumbnail: "/dsfassets/images/livestock/LivestockImg12.jpeg", videoUrl: "https://youtube.com/embed/nOW9vW5ycIg" },
         { id: 15, title: "Wholesale Delivery Logistics", category: "Livestock", thumbnail: "/dsfassets/images/livestock/LivestockImg14.jpeg", videoUrl: "https://youtube.com/embed/aamViZ-Ombg" },
-        { id: 16, title: "Wholesale Delivery Logistics", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.38.jpeg", videoUrl: "https://youtube.com/embed/IqzACyxQCV0" },
+        // { id: 16, title: "Wholesale Delivery Logistics", category: "Farm", thumbnail: "/dsfassets/farm/WhatsApp Image 2026-06-07 at 18.29.38.jpeg", videoUrl: "https://youtube.com/embed/IqzACyxQCV0" },
     ];
 
     // Framer motion variants for the staggered grid

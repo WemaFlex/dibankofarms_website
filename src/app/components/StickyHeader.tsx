@@ -80,7 +80,7 @@ export default function Header() {
                 placement="right"
                 onClose={() => setDrawerVisible(false)}
                 open={drawerVisible}
-                width={320}
+                size={320}
             >
                 <div className="flex flex-col h-full">
                     <h3 className="text-xl font-bold text-[#0A2803] mb-4">Welcome to Dibanko Salifu Farms!</h3>

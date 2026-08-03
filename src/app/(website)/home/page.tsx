@@ -23,7 +23,7 @@ export default function Home() {
             <ProductsSection />
             <WhyChooseUsSection />
             <ContactSection />
-
+            <VideoSection />
             {false && <><ChooseUsSection />
                 <VideoGallery />
                 <CtaSection />

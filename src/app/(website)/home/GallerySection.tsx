@@ -13,7 +13,7 @@ const galleryData = [
     { id: 5, category: "Livestock", title: "Healthy Goat Herds", image: "/dsfassets/images/livestock/LivestockImg12.jpeg", link: "/gallery" },
     { id: 6, category: "Livestock", title: "Healthy Goat Herds", image: "/dsfassets/images/livestock/LivestockImg15.jpeg", link: "/gallery" },
     { id: 7, category: "Crops", title: "Fresh Maize Harvest", image: "/dsfassets/GingerInSprout.jpeg", link: "/gallery" },
-    { id: 8, category: "Crops", title: "Fresh Maize Harvest", image: "/dsfassets/CropFarming2.png", link: "/gallery" },
+    { id: 8, category: "Crops", title: "Fresh Maize Harvest", image: "/dsfassets/images/PHOTO-2026-07-04-15-08-53.jpg", link: "/gallery" },
     { id: 9, category: "Animal Feed", title: "Premium Feed Pellets", image: "/dsfassets/JuncaoGrass.jpeg", link: "/gallery" },
 ];
 

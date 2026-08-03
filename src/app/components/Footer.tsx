@@ -3,13 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Input } from "antd";
-import { EnvironmentFilled, MailFilled, PhoneFilled, FacebookFilled, InstagramOutlined, TwitterOutlined } from "@ant-design/icons";
+import { EnvironmentFilled, MailFilled, PhoneFilled, FacebookFilled, YoutubeOutlined } from "@ant-design/icons";
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="relative bg-[#0A2803] text-white pt-20 pb-0 bg-cover bg-center" style={{ backgroundImage: "url('/assets/img/home-1/footer-bg.jpg')" }}>
+        <footer className="relative bg-[#0A2803] text-white pt-20 pb-0 bg-cover bg-center" style={{ backgroundImage: "url('/dsfassets/images/PHOTO-2026-07-04-15-08-54.jpg')" }}>
             {/* Background Overlay */}
             <div className="absolute inset-0 bg-[#0A2803]/90 z-0"></div>
 
@@ -97,8 +97,7 @@ export default function Footer() {
                     </p>
                     <div className="flex items-center gap-6 text-xl">
                         <a href="https://www.facebook.com/dibanksalifufarms" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><FacebookFilled /></a>
-                        <a href="https://www.instagram.com/dibanksalifufarms" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><InstagramOutlined /></a>
-                        <a href="https://twitter.com/dibanksalifufarms" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><TwitterOutlined /></a>
+                        <a href="https://www.youtube.com/@dibankofarms" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><YoutubeOutlined /></a>
                     </div>
                 </div>
             </div>
