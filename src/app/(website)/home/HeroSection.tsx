@@ -96,11 +96,11 @@ export default function HeroSection() {
                                                 Dibanko Salifu Farms
                                             </span>
 
-                                            <h1 className={`text-white uppercase text-6xl md:text-[100px] lg:text-[120px] font-black leading-[1.1] tracking-tight mb-0 ${slideInLeft} delay-300`}>
+                                            <h1 className={`text-white uppercase text-6xl md:text-[100px] lg:text-[120px] font-bold leading-[1.1] tracking-tight mb-0 ${slideInLeft} delay-300`}>
                                                 QUALITY
                                             </h1>
 
-                                            <h2 className={`text-white uppercase text-6xl md:text-[100px] lg:text-[120px] font-black leading-[1.1] tracking-tight mb-4 ${slideInRight} delay-500`}>
+                                            <h2 className={`text-white uppercase text-6xl md:text-[100px] lg:text-[120px] font-bold leading-[1.1] tracking-tight mb-4 ${slideInRight} delay-500`}>
                                                 LIVESTOCK
                                             </h2>
 
@@ -114,12 +114,12 @@ export default function HeroSection() {
 
                                             <div className={`flex flex-col sm:flex-row gap-4 justify-center ${slideUp} delay-[1100ms]`}>
                                                 <Link href="https://shop.dibankofarms.com/shop">
-                                                    <Button type="primary" size="large" className="bg-[#5B8C51] hover:!bg-[#0A2803] border-none px-8 h-14 rounded-full text-base flex items-center gap-2 font-bold shadow-lg">
+                                                    <Button type="primary" size="large" className="btn-main">
                                                         View Our Feeds <ArrowRightOutlined />
                                                     </Button>
                                                 </Link>
                                                 <Link href="/contact-us">
-                                                    <Button type="primary" size="large" className="bg-transparent text-white hover:!bg-white hover:!text-[#0A2803] border-2 border-white px-8 h-14 rounded-full text-base flex items-center gap-2 font-bold shadow-lg">
+                                                    <Button type="primary" size="large" className="btn-main is-outline">
                                                         Contact Us <ArrowRightOutlined />
                                                     </Button>
                                                 </Link>
@@ -144,11 +144,11 @@ export default function HeroSection() {
                                                 Welcome to Dibanko Salifu Farms
                                             </span>
 
-                                            <h1 className={`text-white uppercase text-6xl md:text-[100px] lg:text-[120px] font-black leading-[1.1] tracking-tight mb-0 ${slideInLeft} delay-300`}>
+                                            <h1 className={`text-white uppercase text-6xl md:text-[100px] lg:text-[120px] font-bold leading-[1.1] tracking-tight mb-0 ${slideInLeft} delay-300`}>
                                                 MODERN
                                             </h1>
 
-                                            <h2 className={`text-white uppercase text-6xl md:text-[100px] lg:text-[120px] font-black leading-[1.1] tracking-tight mb-4 ${slideInRight} delay-500`}>
+                                            <h2 className={`text-white uppercase text-6xl md:text-[100px] lg:text-[120px] font-bold leading-[1.1] tracking-tight mb-4 ${slideInRight} delay-500`}>
                                                 AGRIBUSINESS
                                             </h2>
 
@@ -162,12 +162,12 @@ export default function HeroSection() {
 
                                             <div className={`flex flex-col sm:flex-row gap-4 justify-center ${slideUp} delay-[1100ms]`}>
                                                 <Link href="/about-us">
-                                                    <Button type="primary" size="large" className="bg-[#5B8C51] hover:!bg-[#0A2803] border-none px-8 h-14 rounded-full text-base flex items-center gap-2 font-bold shadow-lg">
+                                                    <Button type="primary" size="large" className="btn-main">
                                                         Learn More <ArrowRightOutlined />
                                                     </Button>
                                                 </Link>
                                                 <Link href="/contact-us">
-                                                    <Button type="primary" size="large" className="bg-[#EDDD5E] text-[#0A2803] hover:!bg-[#5B8C51] hover:!text-white border-none px-8 h-14 rounded-full text-base flex items-center gap-2 font-bold shadow-lg">
+                                                    <Button type="primary" size="large" className="btn-main is-yellow">
                                                         Contact Us <ArrowRightOutlined />
                                                     </Button>
                                                 </Link>
@@ -175,7 +175,7 @@ export default function HeroSection() {
 
                                         </div>
                                     </div>
-                                    end</div>
+                                    </div>
                             </div>
                         </Carousel>
 

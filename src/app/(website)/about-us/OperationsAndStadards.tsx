@@ -34,7 +34,7 @@ export default function OperationsAndStandards() {
     };
 
     return (
-        <section className="relative py-20 md:py-32 bg-[#F9FCF8] overflow-hidden z-0">
+        <section className="relative section-space bg-[#F9FCF8] overflow-hidden z-0">
 
             {/* TOP SHAPE DIVIDER */}
             <div className="absolute top-0 left-0 w-full -translate-y-[99%] z-10 pointer-events-none">
@@ -45,7 +45,7 @@ export default function OperationsAndStandards() {
                 />
             </div>
 
-            <div className="container mx-auto px-4 lg:px-8 max-w-[1300px] relative z-20">
+            <div className="site-container relative z-20">
 
                 {/* ========================================== */}
                 {/* PART 1: ORGANIZATIONAL STRUCTURE (PILLARS) */}
@@ -58,14 +58,11 @@ export default function OperationsAndStandards() {
                     custom={0}
                     className="text-center mb-12 lg:mb-16"
                 >
-                    <span className="flex items-center justify-center gap-2 text-[#404A3D] font-bold text-xs uppercase tracking-wider mb-3">
-                        <Image src="/assets/img/sub-title.svg" alt="Leaf Icon" width={16} height={16} />
-                        Our Structure
-                    </span>
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-[#0A2803] mb-5">
+                    <span className="section-label is-centered"><Image src="/assets/img/sub-title.svg" alt="" width={18} height={18} /> Our Structure</span>
+                    <h2 className="section-title mb-5">
                         How Dibanko Salifu Farms Operates
                     </h2>
-                    <p className="text-[#5C6672] text-base leading-relaxed font-medium max-w-2xl mx-auto">
+                    <p className="section-text max-w-2xl mx-auto">
                         Our ability to keep prices competitive without sacrificing quality comes down to our highly organized leadership and operational structure.
                     </p>
                 </motion.div>
@@ -80,15 +77,15 @@ export default function OperationsAndStandards() {
                             whileInView="visible"
                             viewport={{ once: true, margin: "-50px" }}
                             variants={fadeUpVariants}
-                            className="group bg-white rounded-2xl shadow-[0_5px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_rgba(91,140,81,0.12)] border border-gray-50 p-8 text-center h-full flex flex-col items-center transition-all duration-500 hover:-translate-y-2 cursor-default"
+                            className="group bg-white rounded-2xl border border-[#0A2803]/10 p-8 text-center h-full flex flex-col items-center transition-all duration-500 hover:-translate-y-2 cursor-default"
                         >
                             <div className="w-16 h-16 mb-6 bg-[#EDF2EC] group-hover:bg-[#5B8C51] text-[#5B8C51] group-hover:text-white rounded-full flex items-center justify-center text-3xl transition-colors duration-500">
                                 {op.icon}
                             </div>
-                            <h5 className="text-xl font-extrabold text-[#0A2803] mb-3 group-hover:text-[#5B8C51] transition-colors duration-300">
+                            <h5 className="text-xl font-bold text-[#0A2803] mb-3 group-hover:text-[#5B8C51] transition-colors duration-300">
                                 {op.title}
                             </h5>
-                            <p className="text-[#5C6672] text-sm leading-relaxed font-medium mb-0">
+                            <p className="text-[#5C6672] text-sm leading-relaxed mb-0">
                                 {op.desc}
                             </p>
                         </motion.div>
@@ -106,14 +103,11 @@ export default function OperationsAndStandards() {
                     {/* LEFT: Text & List */}
                     <div>
                         <motion.div custom={0} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariants}>
-                            <span className="flex items-center gap-2 text-[#404A3D] font-bold text-xs uppercase tracking-wider mb-3">
-                                <Image src="/assets/img/sub-title.svg" alt="Leaf Icon" width={16} height={16} />
-                                Strict Protocols
-                            </span>
-                            <h2 className="text-3xl md:text-4xl lg:text-[42px] font-black text-[#0A2803] leading-[1.15] mb-5">
+                            <span className="section-label"><Image src="/assets/img/sub-title.svg" alt="" width={18} height={18} /> Strict Protocols</span>
+                            <h2 className="section-title mb-5">
                                 World-Class Standards, Local Affordability
                             </h2>
-                            <p className="text-[#5C6672] text-base leading-relaxed font-medium mb-8">
+                            <p className="section-text mb-8">
                                 We believe that every Ghanaian farmer deserves access to top-tier agricultural supplies. By maintaining strict in-house protocols, we eliminate middle-man costs and pass the savings directly to you.
                             </p>
                         </motion.div>
@@ -128,16 +122,16 @@ export default function OperationsAndStandards() {
                                     whileInView="visible"
                                     viewport={{ once: true }}
                                     variants={fadeUpVariants}
-                                    className="flex items-start gap-4 p-4 rounded-xl hover:bg-white hover:shadow-md transition-all duration-300 border border-transparent hover:border-gray-50"
+                                    className="flex items-start gap-4 p-4 rounded-xl hover:bg-white transition-all duration-300 border border-transparent hover:border-[#0A2803]/10"
                                 >
-                                    <div className="w-12 h-12 bg-[#5B8C51] text-white rounded-full flex items-center justify-center text-xl flex-shrink-0 shadow-sm mt-1">
+                                    <div className="w-12 h-12 bg-[#EDF2EC] text-[#5B8C51] rounded-full flex items-center justify-center text-xl flex-shrink-0 mt-1">
                                         {std.icon}
                                     </div>
                                     <div>
                                         <strong className="block text-lg font-bold text-[#0A2803] mb-1">
                                             {std.title}:
                                         </strong>
-                                        <span className="text-[#5C6672] text-sm leading-relaxed font-medium">
+                                        <span className="text-[#5C6672] text-sm leading-relaxed">
                                             {std.desc}
                                         </span>
                                     </div>
@@ -152,7 +146,7 @@ export default function OperationsAndStandards() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, margin: "-50px" }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] rounded-3xl overflow-hidden shadow-2xl"
+                        className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] rounded-3xl overflow-hidden "
                     >
                         <Image
                             src="/dsfassets/LiveStock2.jpeg"

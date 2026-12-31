@@ -43,7 +43,7 @@ const counterData = [
 export default function CounterSection() {
     return (
         // Set to the exact background color from the screenshot
-        <section className="relative py-24 md:py-32 bg-[#EDF2EC] z-10">
+        <section className="relative section-space bg-[#EDF2EC] z-10">
 
             {/* TOP SHAPE DIVIDER */}
             <div className="absolute top-0 left-0 w-full -translate-y-[99%] z-20 pointer-events-none">
@@ -54,7 +54,7 @@ export default function CounterSection() {
                 />
             </div>
 
-            <div className="container mx-auto px-4 lg:px-8 max-w-[1400px] relative z-30">
+            <div className="site-container relative z-30">
 
                 {/* Grid adjusted to match the horizontal flow of the screenshot */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
@@ -72,7 +72,7 @@ export default function CounterSection() {
                   Exact matched Icon Box: 
                   102px width/height, 28px border radius, 1px dashed border 
                 */}
-                                <div className="w-[102px] h-[102px] flex-shrink-0 border border-dashed border-[#5B8C51] rounded-[28px] flex items-center justify-center text-[47px] text-[#5B8C51] bg-transparent transition-all duration-400">
+                                <div className="w-[76px] h-[76px] flex-shrink-0 border border-dashed border-[#5B8C51] rounded-[22px] flex items-center justify-center text-[34px] text-[#5B8C51] bg-transparent transition-all duration-400">
                                     {/* The Horizontal Flip Animation (-scale-x-100) on group hover */}
                                     <span className="transform transition-transform duration-500 group-hover:-scale-x-100">
                                         {counter.icon}
@@ -81,7 +81,7 @@ export default function CounterSection() {
 
                                 {/* Content & Counter */}
                                 <div className="flex flex-col pt-1">
-                                    <h2 className="text-4xl md:text-5xl font-black text-[#0A2803] mb-1 tracking-tight">
+                                    <h2 className="section-title mb-1">
                                         <CountUp
                                             end={counter.endValue}
                                             duration={2.5}
@@ -91,7 +91,7 @@ export default function CounterSection() {
                                         />
                                         <span>{counter.suffix}</span>
                                     </h2>
-                                    <p className="text-[#5C6672] font-semibold text-[16px] leading-tight">
+                                    <p className="text-[#5C6672] text-[16px] leading-tight">
                                         {counter.label}
                                     </p>
                                 </div>

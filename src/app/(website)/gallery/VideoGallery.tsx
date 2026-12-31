@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaPlay, FaLeaf, FaTimes } from "react-icons/fa";
+import { FaPlay, FaTimes } from "react-icons/fa";
 
 export default function VideoGallery() {
     // React state to handle the popup modal
@@ -56,8 +56,8 @@ export default function VideoGallery() {
     };
 
     return (
-        <section className="py-20 md:py-28 bg-white">
-            <div className="container mx-auto px-4 lg:px-8 max-w-[1400px]">
+        <section className="section-space bg-white">
+            <div className="site-container">
 
                 {/* Section Title */}
                 <motion.div
@@ -67,14 +67,11 @@ export default function VideoGallery() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="text-center mb-12 md:mb-16"
                 >
-                    <span className="flex items-center justify-center gap-2 text-[#404A3D] font-bold text-sm uppercase tracking-wider mb-3">
-                        <FaLeaf className="text-[#5B8C51] text-lg" />
-                        Inside Dibanko
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-black text-[#0A2803] mb-4">
+                    <span className="section-label is-centered"><Image src="/assets/img/sub-title.svg" alt="" width={18} height={18} /> Inside Dibanko</span>
+                    <h2 className="section-title mb-4">
                         Our Farm in Motion
                     </h2>
-                    <p className="text-[#5C6672] text-[16px] max-w-2xl mx-auto font-medium">
+                    <p className="section-text max-w-2xl mx-auto">
                         See exactly how we produce the highest quality feed and crops in the Ashanti Region.
                     </p>
                 </motion.div>
@@ -91,7 +88,7 @@ export default function VideoGallery() {
                             variants={cardVariants}
                         >
                             <div
-                                className="group relative w-full h-[250px] md:h-[280px] rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                                className="group relative w-full h-[250px] md:h-[280px] rounded-2xl overflow-hidden transition-all duration-500 cursor-pointer"
                                 onClick={() => setActiveVideo(video.videoUrl)}
                             >
                                 {/* Thumbnail Image */}
@@ -104,18 +101,18 @@ export default function VideoGallery() {
                                 />
 
                                 {/* Dark Gradient Overlay */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#0A2803]/90 via-[#0A2803]/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#0A2803]/50 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
 
                                 {/* Center Play Button */}
                                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                    <div className="w-16 h-16 bg-white/20 backdrop-blur-sm group-hover:bg-[#5B8C51] rounded-full flex items-center justify-center text-white text-xl border-2 border-white/50 group-hover:border-[#5B8C51] group-hover:scale-110 transition-all duration-300 shadow-[0_10px_20px_rgba(0,0,0,0.2)]">
+                                    <div className="w-14 h-14 bg-white/20 backdrop-blur-sm group-hover:bg-[#5B8C51] rounded-full flex items-center justify-center text-white text-xl border border-white/60 group-hover:border-[#5B8C51] group-hover:scale-110 transition-all duration-300 ">
                                         <FaPlay className="ml-1" />
                                     </div>
                                 </div>
 
                                 {/* Bottom Text */}
                                 <div className="absolute bottom-0 left-0 w-full p-5 transform transition-transform duration-500 translate-y-2 group-hover:translate-y-0">
-                                    <span className="inline-block px-3 py-1 bg-[#EDDD5E] text-[#0A2803] text-xs font-bold uppercase tracking-wide rounded-md mb-2 shadow-sm">
+                                    <span className="inline-block px-3 py-1 bg-white/90 text-[#0A2803] text-[13px] font-semibold rounded-md mb-2 ">
                                         {video.category}
                                     </span>
                                     {/* <h6 className="text-white text-lg font-bold leading-tight">
@@ -144,7 +141,7 @@ export default function VideoGallery() {
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.95, opacity: 0 }}
                             transition={{ duration: 0.3, delay: 0.1 }}
-                            className="relative w-full max-w-5xl bg-black rounded-xl md:rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10"
+                            className="relative w-full max-w-5xl bg-black rounded-xl md:rounded-2xl overflow-hidden border border-white/10"
                             onClick={(e) => e.stopPropagation()} // Prevent clicks on video from closing modal
                         >
 

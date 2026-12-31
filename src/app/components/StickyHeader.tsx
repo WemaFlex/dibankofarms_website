@@ -27,8 +27,8 @@ export default function Header() {
     ];
 
     return (
-        <header className={`w-full z-50 transition-all duration-300 ${isScrolled ? "fixed top-0 bg-white shadow-md py-3 lg:py-0" : "relative bg-transparent py-3 lg:py-5"}`}>
-            <div className="container mx-auto px-4 max-w-7xl flex items-center justify-between relative">
+        <header className={`w-full z-50 transition-all duration-300 ${isScrolled ? "fixed top-0 bg-white border-b border-[#0A2803]/10 py-3 lg:py-0" : "relative bg-transparent py-3 lg:py-5"}`}>
+            <div className="site-container flex items-center justify-between relative">
 
                 {/* Mobile Logo - Perfectly Centered */}
                 <div className="absolute left-1/2 -translate-x-1/2 lg:hidden flex items-center">
@@ -59,7 +59,7 @@ export default function Header() {
                 {/* Action Buttons & Mobile Hamburger - Locked to the Right */}
                 <div className="flex items-center gap-4 ml-auto">
                     <Link href="/contact-us" className="hidden lg:block">
-                        <Button type="primary" size="large" className="bg-[#EDDD5E] text-[#0A2803] border-none font-bold rounded-full px-8 hover:!bg-[#5B8C51] hover:!text-white">
+                        <Button type="primary" size="large" className="btn-main is-yellow is-compact">
                             Let&apos;s Talk <ArrowRightOutlined />
                         </Button>
                     </Link>
@@ -81,6 +81,7 @@ export default function Header() {
                 onClose={() => setDrawerVisible(false)}
                 open={drawerVisible}
                 size={320}
+                styles={{ wrapper: { boxShadow: "none" } }}
             >
                 <div className="flex flex-col h-full">
                     <h3 className="text-xl font-bold text-[#0A2803] mb-4">Welcome to Dibanko Salifu Farms!</h3>
@@ -103,7 +104,7 @@ export default function Header() {
                             </li>
                             <li className="flex items-start gap-3">
                                 <MailOutlined className="text-[#5B8C51] text-xl mt-1" />
-                                <a href="mailto:dibankosalifu@gmail.com">dibankosalifu@gmail.com</a>
+                                <a href="mailto:info@dibankofarms.com">info@dibankofarms.com</a>
                             </li>
                             <li className="flex items-start gap-3">
                                 <EnvironmentOutlined className="text-[#5B8C51] text-xl mt-1" />

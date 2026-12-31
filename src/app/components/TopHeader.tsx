@@ -6,14 +6,14 @@ import { MailOutlined, PhoneOutlined, FacebookFilled, YoutubeOutlined, WhatsAppO
 export default function TopHeader() {
     return (
         <div className="hidden lg:block bg-[#FFF9E8] py-2">
-            <div className="container mx-auto px-4 max-w-8xl">
+            <div className="site-container">
                 <div className="flex items-center justify-between">
 
                     {/* Contact Links */}
                     <ul className="flex items-center gap-8 text-[#404A3D] font-semibold text-sm">
                         <li className="flex items-center gap-2 hover:text-[#5B8C51] transition-colors">
                             <MailOutlined className="text-[#5B8C51] text-lg" />
-                            <a href="mailto:dibankosalifu@gmail.com">dibankosalifu@gmail.com</a>
+                            <a href="mailto:info@dibankofarms.com">info@dibankofarms.com</a>
                         </li>
                         <li className="flex items-center gap-2 hover:text-[#5B8C51] transition-colors">
                             <PhoneOutlined className="text-[#5B8C51] text-lg" />

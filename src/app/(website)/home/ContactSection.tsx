@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Button } from "antd";
 import { SendOutlined } from "@ant-design/icons";
-import { FaLeaf } from "react-icons/fa";
 import { useMutation } from "@tanstack/react-query";
 import { FormSubmitError, submitForm, type ContactFormData } from "@/actions/forms";
 
@@ -43,7 +42,7 @@ export default function ContactSection() {
     const inputClasses = "w-full bg-[#EDF2EC]/60 border border-transparent focus:border-[#5B8C51] focus:bg-white focus:ring-4 focus:ring-[#5B8C51]/15 rounded-2xl px-6 py-4 text-[#0A2803] font-medium placeholder:text-[#5C6672]/60 outline-none transition-all duration-300";
 
     return (
-        <section className="relative py-24 md:py-32 bg-white overflow-hidden" ref={sectionRef}>
+        <section className="relative section-space bg-white overflow-hidden" ref={sectionRef}>
 
             {/* TOP SHAPE DIVIDER (To bridge from the previous green section) */}
             <div className="absolute top-0 left-0 w-full -translate-y-[99%] z-20 pointer-events-none">
@@ -71,7 +70,7 @@ export default function ContactSection() {
                 <img src="/assets/img/home-1/contact-shape.png" alt="Decorative Shape" />
             </div>
 
-            <div className="container mx-auto px-4 lg:px-8 max-w-[1400px] relative z-10">
+            <div className="site-container relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
                     {/* LEFT SIDE: Contact Form */}
@@ -79,16 +78,11 @@ export default function ContactSection() {
 
                         {/* Section Header */}
                         <div className={`mb-10 transition-all duration-1000 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
-                            <span className="flex items-center gap-2 text-[#5B8C51] font-bold text-sm uppercase tracking-wider mb-4">
-                                <span className="w-7 h-7 rounded-full bg-[#EDF2EC] flex items-center justify-center shadow-sm text-lg">
-                                    <FaLeaf />
-                                </span>
-                                Contact Us
-                            </span>
-                            <h2 className="text-4xl md:text-5xl lg:text-[54px] font-black text-[#0A2803] leading-[1.15] mb-4">
+                            <span className="section-label"><Image src="/assets/img/sub-title.svg" alt="" width={18} height={18} /> Contact Us</span>
+                            <h2 className="section-title mb-4">
                                 Contact Us for Organic & Natural Products
                             </h2>
-                            <p className="text-[#5C6672] text-[17px] leading-relaxed font-medium">
+                            <p className="section-text">
                                 Have questions about our products, bulk orders, or farming practices? Fill out the form below and our team will get back to you promptly.
                             </p>
                         </div>
@@ -166,9 +160,9 @@ export default function ContactSection() {
                                     size="large"
                                     loading={isPending}
                                     disabled={isPending}
-                                    className="bg-[#5B8C51] hover:!bg-[#0A2803] border-none px-10 h-14 rounded-full text-[16px] flex items-center gap-3 font-bold shadow-[0_10px_20px_rgba(91,140,81,0.2)] hover:-translate-y-1 transition-transform duration-300 w-fit"
+                                    className="btn-main"
                                 >
-                                    {isPending ? "Sending..." : <>Send Your Message <SendOutlined className="-rotate-45" /></>}
+                                    {isPending ? "Sending..." : <>Send Your Message <SendOutlined className="-rotate-45 ml-2.5" /></>}
                                 </Button>
                             </div>
 
@@ -189,7 +183,7 @@ export default function ContactSection() {
 
                     {/* RIGHT SIDE: Image */}
                     <div className={`transition-all duration-1000 delay-300 transform ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-16"}`}>
-                        <div className="relative w-full h-[500px] lg:h-[750px] rounded-[32px] overflow-hidden shadow-2xl group">
+                        <div className="relative w-full h-[500px] lg:h-[750px] rounded-[32px] overflow-hidden group">
                             <Image
                                 src="/dsfassets/Generalimg2.jpeg"
                                 alt="Farmer Holding Crops"

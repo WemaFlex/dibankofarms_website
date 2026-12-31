@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
+import Preloader from "./components/Preloader";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -20,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${nunito.variable} h-full antialiased`} >
+    <html lang="en" className={`${nunito.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,6 +35,7 @@ export default function RootLayout({
 
       <Providers>
         <body className={`${nunito.variable} antialiased text-[#5C6672] bg-white flex flex-col min-h-screen`}>
+          <Preloader />
           <main className="grow overflow-x-hidden" >
             {children}
           </main>

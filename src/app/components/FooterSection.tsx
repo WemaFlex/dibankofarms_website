@@ -32,7 +32,7 @@ export default function FooterSection() {
                                         </div>
                                         <div className="content">
                                             <h5>Email us:</h5>
-                                            <p><a href="mailto:dibankosalifu@gmail.com">dibankosalifu@gmail.com</a></p>
+                                            <p><a href="mailto:info@dibankofarms.com">info@dibankofarms.com</a></p>
                                         </div>
                                     </li>
                                     <li>

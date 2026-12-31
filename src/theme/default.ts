@@ -20,13 +20,19 @@ const theme: ThemeConfig = {
     
     // Container metrics
     borderRadius: 8,
+    boxShadow: 'none',
+    boxShadowSecondary: 'none',
+    boxShadowTertiary: 'none',
     wireframe: false,
   },
   components: {
     Button: {
-      controlHeightLG: 58, // Matches your custom .theme-btn height
+      controlHeightLG: 52,
       borderRadiusLG: 82,  // Matches your rounded pill buttons
-      fontWeight: 800,
+      fontWeight: 700,
+      defaultShadow: 'none',
+      primaryShadow: 'none',
+      dangerShadow: 'none',
     },
     Card: {
       colorBgContainer: '#EDF2EC', // --bg

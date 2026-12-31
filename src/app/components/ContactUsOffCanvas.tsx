@@ -55,7 +55,7 @@ export default function ContactUsOffCanvas() {
                                         <div className="content">
                                             <p>Send Email</p>
                                             {/* Updated Email */}
-                                            <h4><a href="mailto:dibankosalifu@gmail.com">dibankosalifu@gmail.com</a></h4>
+                                            <h4><a href="mailto:info@dibankofarms.com">info@dibankofarms.com</a></h4>
                                         </div>
                                     </li>
                                     <li>

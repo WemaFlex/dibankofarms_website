@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FaLeaf, FaTwitter, FaFacebookF, FaLinkedinIn, FaInstagram, FaShareAlt } from "react-icons/fa";
+import { FaTwitter, FaFacebookF, FaLinkedinIn, FaInstagram, FaShareAlt } from "react-icons/fa";
 
 export default function TeamMembersSection() {
 
@@ -34,7 +34,7 @@ export default function TeamMembersSection() {
 
     return (
         // Added 'relative' to anchor the absolute positioned shape dividers
-        <section className="relative py-16 md:py-20 bg-[#EDF2EC] overflow-visible mt-10 mb-10">
+        <section className="relative section-space bg-[#EDF2EC] overflow-visible mt-10 mb-10">
 
             {/* TOP SHAPE DIVIDER */}
             <div className="absolute top-0 left-0 w-full -translate-y-[99%] z-10 pointer-events-none">
@@ -46,7 +46,7 @@ export default function TeamMembersSection() {
             </div>
 
             {/* Added relative z-20 to ensure content stays above overlapping shapes */}
-            <div className="container mx-auto px-4 lg:px-8 max-w-[1300px] relative z-20">
+            <div className="site-container relative z-20">
 
                 {/* Section Title */}
                 <motion.div
@@ -56,11 +56,8 @@ export default function TeamMembersSection() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="text-center mb-12"
                 >
-                    <span className="flex items-center justify-center gap-2 text-[#404A3D] font-bold text-xs uppercase tracking-wider mb-2">
-                        <FaLeaf className="text-[#5B8C51] text-sm" />
-                        Our Team
-                    </span>
-                    <h2 className="text-3xl md:text-4xl font-black text-[#0A2803]">
+                    <span className="section-label is-centered"><Image src="/assets/img/sub-title.svg" alt="" width={18} height={18} /> Our Team</span>
+                    <h2 className="section-title">
                         Meet Our Hardworking Team
                     </h2>
                 </motion.div>
@@ -80,7 +77,7 @@ export default function TeamMembersSection() {
                             <div className="group h-full flex flex-col items-center">
 
                                 {/* Image Container */}
-                                <div className="relative w-full h-[320px] md:h-[360px] rounded-2xl overflow-hidden shadow-sm group-hover:shadow-xl transition-all duration-300 z-0">
+                                <div className="relative w-full h-[320px] md:h-[360px] rounded-2xl overflow-hidden transition-all duration-300 z-0">
                                     <Image
                                         src={member.image}
                                         alt={member.name}
@@ -109,16 +106,16 @@ export default function TeamMembersSection() {
                                 </div>
 
                                 {/* Floating Info Box */}
-                                <div className="relative z-10 bg-white w-[88%] rounded-xl shadow-[0_10px_25px_rgba(0,0,0,0.06)] p-5 -mt-10 text-center group-hover:-translate-y-2 transition-transform duration-300">
-                                    <p className="text-[#5B8C51] font-bold text-[11px] uppercase tracking-wider mb-1.5">
+                                <div className="relative z-10 bg-white w-[88%] rounded-xl border border-[#0A2803]/10 p-5 -mt-10 text-center group-hover:-translate-y-2 transition-transform duration-300">
+                                    <p className="text-[#5B8C51] font-semibold text-[13px] mb-1">
                                         {member.role}
                                     </p>
-                                    <h3 className="text-[18px] font-black text-[#0A2803] group-hover:text-[#5B8C51] transition-colors duration-300">
+                                    <h3 className="text-[18px] font-bold text-[#0A2803] group-hover:text-[#5B8C51] transition-colors duration-300">
                                         <Link href="#!">{member.name}</Link>
                                     </h3>
 
                                     {/* Share icon */}
-                                    <div className="absolute -top-4 right-4 w-8 h-8 bg-[#EDDD5E] text-[#0A2803] rounded-full flex items-center justify-center shadow-md group-hover:bg-[#5B8C51] group-hover:text-white transition-colors duration-300">
+                                    <div className="absolute -top-4 right-4 w-8 h-8 bg-[#EDDD5E] text-[#0A2803] rounded-full flex items-center justify-center group-hover:bg-[#5B8C51] group-hover:text-white transition-colors duration-300">
                                         <FaShareAlt size={12} />
                                     </div>
                                 </div>

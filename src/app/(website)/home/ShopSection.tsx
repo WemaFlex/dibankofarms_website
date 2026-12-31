@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Carousel, Button, Spin, Empty } from "antd";
 import { ArrowRightOutlined } from "@ant-design/icons";
-import { FaLeaf } from "react-icons/fa";
+import Image from "next/image";
 
 // Components & Actions
 import ProductCard from "./ProductCard"; // <-- Import your newly created ProductCard!
@@ -60,7 +60,7 @@ export default function ShopSection() {
     }, []);
 
     return (
-        <section id="products" className="relative py-24 md:py-32 bg-white" ref={sectionRef}>
+        <section id="products" className="relative section-space bg-white" ref={sectionRef}>
             <style dangerouslySetInnerHTML={{
                 __html: `
                 .ant-carousel .slick-dots li button {
@@ -74,17 +74,12 @@ export default function ShopSection() {
                 }
             `}} />
 
-            <div className="container mx-auto px-4 max-w-[1400px]">
+            <div className="site-container">
 
                 {/* HEADER SECTION */}
                 <div className={`text-center mb-12 transition-all duration-1000 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
-                    <span className="flex items-center justify-center gap-2 text-[#5B8C51] font-bold text-sm uppercase tracking-wider mb-4">
-                        <span className="w-6 h-6 rounded-full !bg-white flex items-center justify-center shadow-sm">
-                            <FaLeaf />
-                        </span>
-                        Direct From Ejura
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-black text-[#0A2803] mb-4">
+                    <span className="section-label is-centered"><Image src="/assets/img/sub-title.svg" alt="" width={18} height={18} /> Direct From Ejura</span>
+                    <h2 className="section-title">
                         Our Featured Farm Products
                     </h2>
                 </div>
@@ -129,7 +124,7 @@ export default function ShopSection() {
                 {/* BOTTOM CALL TO ACTION */}
                 <div className={`flex justify-center mt-6 transition-all duration-1000 delay-500 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
                     <Link href="https://shop.dibankofarms.com/shop">
-                        <Button type="primary" size="large" className="bg-[#5B8C51] hover:!bg-[#0A2803] border-none px-10 h-14 rounded-full text-[16px] flex items-center gap-2 font-bold shadow-md">
+                        <Button type="primary" size="large" className="btn-main">
                             View Full Catalog <ArrowRightOutlined />
                         </Button>
                     </Link>

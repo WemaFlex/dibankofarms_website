@@ -5,16 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "antd";
 import { ArrowRightOutlined } from "@ant-design/icons";
-import { FiMapPin, FiCheckCircle, FiTruck } from "react-icons/fi";
-import { FaLeaf, FaHandshake, FaGlobeAfrica } from "react-icons/fa";
+import { PiGlobeHemisphereEast, PiHandshake, PiLeaf, PiMapPin, PiSealCheck, PiTruck } from "react-icons/pi";
 
 const benefits = [
-    { id: 1, title: "Locally Grown & Produced", icon: <FiMapPin /> },
-    { id: 2, title: "Quality-Focused Processing", icon: <FiCheckCircle /> },
-    { id: 3, title: "Sustainable Farming Practices", icon: <FaLeaf /> },
-    { id: 4, title: "Reliable Supply Chain", icon: <FiTruck /> },
-    { id: 5, title: "Farmer-Centered Partnerships", icon: <FaHandshake /> },
-    { id: 6, title: "Long-Term Vision for Ghana", icon: <FaGlobeAfrica /> }
+    { id: 1, title: "Locally Grown & Produced", icon: <PiMapPin /> },
+    { id: 2, title: "Quality-Focused Processing", icon: <PiSealCheck /> },
+    { id: 3, title: "Sustainable Farming Practices", icon: <PiLeaf /> },
+    { id: 4, title: "Reliable Supply Chain", icon: <PiTruck /> },
+    { id: 5, title: "Farmer-Centered Partnerships", icon: <PiHandshake /> },
+    { id: 6, title: "Long-Term Vision for Ghana", icon: <PiGlobeHemisphereEast /> }
 ];
 
 export default function ChooseUsSection() {
@@ -35,7 +34,7 @@ export default function ChooseUsSection() {
 
     return (
         // FIX: Removed 'overflow-hidden' so the top and bottom negative margins don't get clipped
-        <section className="relative py-24 md:py-32 bg-[#EDF2EC] z-10" ref={sectionRef}>
+        <section className="relative section-space bg-[#EDF2EC] z-10" ref={sectionRef}>
 
             {/* TOP SHAPE DIVIDER */}
             <div className="absolute top-0 left-0 w-full -translate-y-[99%] z-20 pointer-events-none">
@@ -63,13 +62,13 @@ export default function ChooseUsSection() {
                 <img src="/assets/img/home-1/choose/shape-1.png" alt="Decorative Shape" />
             </div>
 
-            <div className="container mx-auto px-4 lg:px-8 max-w-[1400px] relative z-10">
+            <div className="site-container relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-12 items-center">
 
                     {/* LEFT SIDE: Floating Image Cluster */}
-                    <div className={`relative h-[500px] sm:h-[600px] lg:h-[700px] w-full transition-all duration-1000 transform ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-16"}`}>
+                    <div className={`relative h-[500px] sm:h-[600px] lg:h-[640px] w-full transition-all duration-1000 transform ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-16"}`}>
 
-                        <div className="absolute top-0 left-0 w-[80%] h-[80%] rounded-[32px] overflow-hidden shadow-2xl z-10">
+                        <div className="absolute top-0 left-0 w-[80%] h-[80%] rounded-[32px] overflow-hidden z-10">
                             <Image
                                 src="/dsfassets/images/PHOTO-2026-06-25-22-02-13.jpg"
                                 alt="Dibanko Salifu Farming"
@@ -79,7 +78,7 @@ export default function ChooseUsSection() {
                             />
                         </div>
 
-                        <div className="absolute bottom-0 right-0 w-[55%] h-[55%] rounded-[32px] overflow-hidden shadow-2xl border-[10px] border-[#EDF2EC] z-20">
+                        <div className="absolute bottom-0 right-0 w-[55%] h-[55%] rounded-[32px] overflow-hidden border-[6px] border-[#EDF2EC] z-20">
                             <Image
                                 src="/dsfassets/Generalimg1.jpeg"
                                 alt="Quality Feed Production"
@@ -89,12 +88,12 @@ export default function ChooseUsSection() {
                             />
                         </div>
 
-                        <div className="absolute top-[15%] sm:top-[20%] -right-4 sm:-right-8 bg-white p-4 sm:p-5 rounded-2xl shadow-[0_20px_50px_rgba(10,40,3,0.15)] flex items-center gap-4 z-30 animate-float border border-[#5B8C51]/10">
+                        <div className="absolute top-[15%] sm:top-[20%] -right-4 sm:-right-8 bg-white p-3 sm:p-4 rounded-2xl flex items-center gap-4 z-30 animate-float border border-[#5B8C51]/10">
                             <div className="w-12 h-12 sm:w-14 sm:h-14 bg-[#EDDD5E] rounded-full flex items-center justify-center flex-shrink-0">
                                 <img src="/assets/img/home-1/choose/ratting-icon.png" alt="Star Rating" className="w-6 sm:w-7" />
                             </div>
                             <div>
-                                <h4 className="text-[#0A2803] font-black text-sm sm:text-lg leading-tight uppercase tracking-wide">
+                                <h4 className="text-[#0A2803] font-bold text-sm sm:text-base leading-tight">
                                     100% Ghanaian <br />
                                     <span className="text-[#5B8C51]">Owned Farm</span>
                                 </h4>
@@ -102,7 +101,7 @@ export default function ChooseUsSection() {
                         </div>
 
                         <div className="absolute bottom-[20%] -left-8 z-30 animate-float" style={{ animationDelay: '2s' }}>
-                            <img src="/assets/img/home-1/choose/organic-icon.png" alt="Organic" className="w-20 sm:w-24 drop-shadow-xl" />
+                            <img src="/assets/img/home-1/choose/organic-icon.png" alt="Organic" className="w-20 sm:w-24" />
                         </div>
 
                     </div>
@@ -111,30 +110,25 @@ export default function ChooseUsSection() {
                     <div className={`transition-all duration-1000 delay-300 transform ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-16"}`}>
 
                         <div className="mb-8">
-                            <span className="flex items-center gap-2 text-[#5B8C51] font-bold text-sm uppercase tracking-wider mb-4">
-                                <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-sm text-lg">
-                                    <FaLeaf />
-                                </span>
-                                Our Competitive Edge
-                            </span>
-                            <h2 className="text-4xl md:text-5xl lg:text-[54px] font-black text-[#0A2803] leading-[1.15] mb-6">
+                            <span className="section-label"><Image src="/assets/img/sub-title.svg" alt="" width={18} height={18} /> Our Competitive Edge</span>
+                            <h2 className="section-title mb-5">
                                 Committed to Quality Farming & Feed Production in Ejura
                             </h2>
-                            <p className="text-[#5C6672] text-[17px] leading-relaxed font-medium">
+                            <p className="section-text">
                                 We don't just grow crops and manufacture feed; we build sustainable partnerships. Here is why businesses and farmers across the Ashanti Region trust us.
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 mb-10">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 mb-10">
                             {benefits.map((benefit, index) => (
                                 <div
                                     key={benefit.id}
-                                    className={`flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-transparent hover:border-[#5B8C51]/30 hover:shadow-md transition-all duration-300 group`}
+                                    className="flex items-center gap-3 border-t border-[#0A2803]/10 pt-4"
                                 >
-                                    <div className="w-12 h-12 bg-[#EDF2EC] group-hover:bg-[#5B8C51] text-[#5B8C51] group-hover:text-white transition-colors duration-300 rounded-full flex items-center justify-center text-xl flex-shrink-0">
+                                    <div className="flex-shrink-0 text-2xl text-[#5B8C51]">
                                         {benefit.icon}
                                     </div>
-                                    <h6 className="mb-0 font-extrabold text-[#0A2803] text-[15px] leading-snug">
+                                    <h6 className="mb-0 font-bold text-[#0A2803] text-[15px] leading-snug">
                                         {benefit.title}
                                     </h6>
                                 </div>
@@ -143,7 +137,7 @@ export default function ChooseUsSection() {
 
                         <div>
                             <Link href="/about-us">
-                                <Button type="primary" size="large" className="bg-[#5B8C51] hover:!bg-[#0A2803] border-none px-10 h-14 rounded-full text-[16px] flex items-center gap-2 font-bold shadow-md hover:-translate-y-1 transition-transform duration-300">
+                                <Button type="primary" size="large" className="btn-main">
                                     Learn More About Us <ArrowRightOutlined />
                                 </Button>
                             </Link>

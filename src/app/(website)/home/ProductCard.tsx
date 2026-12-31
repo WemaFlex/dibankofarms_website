@@ -66,7 +66,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-40px" }}
-            className="group h-full flex flex-col !bg-white rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_15px_40px_rgba(91,140,81,0.12)] transition-all duration-500 overflow-hidden cursor-pointer hover:-translate-y-2"
+            className="group h-full flex flex-col !bg-white rounded-2xl border border-[#0A2803]/10 transition-all duration-500 overflow-hidden cursor-pointer hover:-translate-y-2"
         >
             {/* IMAGE SECTION */}
             <div className="relative h-[240px] w-full overflow-hidden !bg-white bg-[#F9FCF8] flex items-center justify-center">
@@ -85,18 +85,18 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
                 {/* Floating Badges Stack (Respects Mongoose 'badge' field) */}
                 <div className="absolute top-4 left-4 flex flex-col gap-1.5 z-10 pointer-events-none">
                     {isOutOfStock ? (
-                        <span className="bg-red-500 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">
+                        <span className="bg-red-500 text-white text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-md ">
                             Sold Out
                         </span>
                     ) : (
                         <>
                             {badge && (
-                                <span className="bg-[#5B8C51] text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">
+                                <span className="bg-[#5B8C51] text-white text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-md ">
                                     {badge}
                                 </span>
                             )}
                             {discount && (
-                                <span className="bg-[#EDDD5E] text-[#0A2803] text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">
+                                <span className="bg-[#EDDD5E] text-[#0A2803] text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-md ">
                                     {discount}
                                 </span>
                             )}
@@ -108,7 +108,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
                 <div className="absolute -bottom-20 left-1/2 -translate-x-1/2 flex items-center justify-center group-hover:bottom-8 transition-all duration-500 z-20">
                     <Link
                         href={productUrl}
-                        className="w-[50px] h-[50px] sm:w-[56px] sm:h-[56px] !bg-white rounded-full flex items-center justify-center text-[#0A2803] text-2xl shadow-[0_15px_30px_rgba(0,0,0,0.2)] hover:!bg-[#5B8C51] hover:text-white transition-all duration-300 scale-90 group-hover:scale-100"
+                        className="w-[50px] h-[50px] sm:w-[56px] sm:h-[56px] !bg-white rounded-full flex items-center justify-center text-[#0A2803] text-2xl hover:!bg-[#5B8C51] hover:text-white transition-all duration-300 scale-90 group-hover:scale-100"
                         title="View Details"
                     >
                         <EyeOutlined />
@@ -132,7 +132,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
                 </div>
 
                 {/* Title Text */}
-                <h3 className="text-[18px] md:text-[20px] font-extrabold text-[#0A2803] hover:text-[#5B8C51] transition-colors duration-300 line-clamp-2 mb-4 leading-tight">
+                <h3 className="text-[18px] md:text-[20px] font-bold text-[#0A2803] hover:text-[#5B8C51] transition-colors duration-300 line-clamp-2 mb-4 leading-tight">
                     <Link href={productUrl}>
                         {name}
                     </Link>
@@ -140,7 +140,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
 
                 {/* Price Point Layout Structure (Includes Mongoose unitOfMeasure) */}
                 <div className="mt-auto pt-4 border-t border-dashed border-gray-200 flex flex-wrap items-baseline gap-2.5">
-                    <span className="text-[18px] font-black text-[#5C6672]">
+                    <span className="text-[18px] font-bold text-[#5C6672]">
                         ₵{price.toFixed(2)} <span className="text-sm font-semibold">/ {unitOfMeasure}</span>
                     </span>
 

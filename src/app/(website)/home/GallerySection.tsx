@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { FaLeaf } from "react-icons/fa";
 
 const galleryData = [
     { id: 1, category: "Livestock", title: "Healthy Chikect", image: "/dsfassets/images/livestock/LivestockImg1.jpeg", link: "/gallery" },
@@ -33,14 +32,14 @@ export default function GallerySection() {
     };
 
     return (
-        <section className="relative py-20 md:py-28 bg-[#EDF2EC]">
+        <section className="relative section-space bg-[#EDF2EC]">
 
             {/* TOP SHAPE DIVIDER */}
             <div className="absolute top-0 left-0 w-full -translate-y-[99%] z-10 pointer-events-none">
                 <img src="/assets/img/home-1/service/top-shape.png" alt="Top Edge Divider" className="w-full h-auto block" />
             </div>
 
-            <div className="container mx-auto px-4 lg:px-8 max-w-[1400px] relative z-20">
+            <div className="site-container relative z-20">
 
                 {/* Section Title */}
                 <motion.div
@@ -50,11 +49,8 @@ export default function GallerySection() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="text-center mb-16"
                 >
-                    <span className="flex items-center justify-center gap-2 text-[#404A3D] font-bold text-sm uppercase tracking-wider mb-3">
-                        <FaLeaf className="text-[#5B8C51] text-lg" />
-                        Inside Dibanko Salifu Farms
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-black text-[#0A2803]">
+                    <span className="section-label is-centered"><Image src="/assets/img/sub-title.svg" alt="" width={18} height={18} /> Inside Dibanko Salifu Farms</span>
+                    <h2 className="section-title">
                         Our Farm in Action
                     </h2>
                 </motion.div>
@@ -72,7 +68,7 @@ export default function GallerySection() {
                             variants={cardVariants}
                         >
                             <Link href={item.link} className="block group">
-                                <div className="relative h-[320px] sm:h-[380px] w-full rounded-2xl overflow-hidden shadow-md group-hover:shadow-2xl transition-all duration-500">
+                                <div className="relative h-[320px] sm:h-[380px] w-full rounded-2xl overflow-hidden transition-all duration-500">
 
                                     {/* Image */}
                                     <Image
@@ -84,15 +80,15 @@ export default function GallerySection() {
                                     />
 
                                     {/* Dark Gradient Overlay */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A2803] via-[#0A2803]/40 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-500"></div>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A2803]/70 via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500"></div>
 
                                     {/* Text Content */}
                                     <div className="absolute bottom-0 left-0 w-full p-8 flex flex-col justify-end transform transition-transform duration-500 translate-y-4 group-hover:translate-y-0">
-                                        <p className="text-[#EDDD5E] font-bold text-sm uppercase tracking-wider mb-2 transform transition-all duration-500 opacity-80 group-hover:opacity-100">
+                                        <p className="text-white font-semibold text-[15px] mb-2 transform transition-all duration-500 opacity-80 group-hover:opacity-100">
                                             {item.category}
                                         </p>
                                         <div className="flex items-end justify-between gap-4">
-                                            {/* <h3 className="text-white text-2xl md:text-3xl font-extrabold leading-tight">
+                                            {/* <h3 className="text-white text-2xl md:text-3xl font-bold leading-tight">
                                                 {item.title}
                                             </h3> */}
 

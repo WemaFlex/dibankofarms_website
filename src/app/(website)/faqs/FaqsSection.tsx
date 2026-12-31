@@ -8,7 +8,7 @@ import {
     FaTruck, FaTags, FaQuestionCircle, FaArrowRight,
     FaPhoneAlt, FaEnvelope, FaWhatsapp
 } from "react-icons/fa";
-import { Space } from "antd";
+import { Button, Space } from "antd";
 import Link from "next/link";
 
 const faqData = [
@@ -83,33 +83,32 @@ export default function FaqSection() {
     };
 
     return (
-        <section className="py-20 md:py-32 bg-[#F9FCF8] relative overflow-hidden">
-            <div className="container mx-auto px-4 lg:px-8 max-w-[1000px] relative z-10">
+        <section className="section-space bg-[#F9FCF8] relative overflow-hidden">
+            <div className="site-container relative z-10">
 
                 {/* --- HEADER --- */}
                 <div className="text-center mb-16">
-                    <span className="flex items-center justify-center gap-2 text-[#404A3D] font-bold text-xs uppercase tracking-wider mb-3">
-                        <Image src="/assets/img/sub-title.svg" alt="Leaf Icon" width={16} height={16} />
-                        FAQ
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-black text-[#0A2803] mb-4">
+                    <span className="section-label is-centered"><Image src="/assets/img/sub-title.svg" alt="" width={18} height={18} /> FAQ</span>
+                    <h2 className="section-title mb-4">
                         Frequently Asked Questions
                     </h2>
-                    <p className="text-[#5C6672] text-base font-medium max-w-2xl mx-auto mb-8">
+                    <p className="section-text max-w-2xl mx-auto mb-8">
                         Everything you need to know about our feeds, farming services, and how we support your livestock success in Ejura and beyond.
                     </p>
-                    <Link href="/contact-us" className="inline-flex items-center gap-2 bg-[#5B8C51] hover:bg-[#0A2803] text-white font-bold px-7 h-12 rounded-full shadow-md transition-all duration-300 hover:-translate-y-0.5 text-sm">
-                        Contact Us <FaArrowRight size={12} />
+                    <Link href="/contact-us">
+                        <Button type="primary" size="large" className="btn-main">
+                            Contact Us <FaArrowRight size={12} />
+                        </Button>
                     </Link>
                 </div>
 
                 {/* --- ACCORDIONS --- */}
-                <div className="flex flex-col gap-12">
+                <div className="flex flex-col gap-12 max-w-[1000px] mx-auto">
                     {faqData.map((category) => (
                         <div key={category.categoryId} className="flex flex-col">
 
                             {/* Category Title Header */}
-                            <div className="flex items-center gap-3 text-xl font-black text-[#0A2803] mb-5 border-b border-gray-200/60 pb-3">
+                            <div className="flex items-center gap-3 text-xl font-bold text-[#0A2803] mb-5 border-b border-gray-200/60 pb-3">
                                 <span className="text-[#5B8C51] text-2xl">{category.icon}</span>
                                 <h3>{category.categoryTitle}</h3>
                             </div>
@@ -122,7 +121,7 @@ export default function FaqSection() {
                                     return (
                                         <div
                                             key={item.id}
-                                            className="bg-white rounded-2xl border border-gray-100 shadow-[0_4px_15px_rgba(0,0,0,0.01)] overflow-hidden transition-all duration-300 hover:shadow-md"
+                                            className="bg-white rounded-2xl border border-[#0A2803]/10 overflow-hidden transition-all duration-300 "
                                         >
                                             {/* Accordion Toggle Click Area */}
                                             <button
@@ -132,7 +131,7 @@ export default function FaqSection() {
                                                 <span className={`font-bold text-base md:text-lg transition-colors duration-300 ${isOpen ? "text-[#5B8C51]" : "text-[#0A2803] group-hover:text-[#5B8C51]"}`}>
                                                     {item.q}
                                                 </span>
-                                                <div className={`w-8 h-8 rounded-full flex items-center justify-center bg-[#F9FCF8] text-[#0A2803] transition-transform duration-300 flex-shrink-0 ${isOpen ? "rotate-180 bg-[#5B8C51] text-white" : ""}`}>
+                                                <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 flex-shrink-0 ${isOpen ? "rotate-180 bg-[#5B8C51] text-white" : "bg-[#F9FCF8] text-[#0A2803]"}`}>
                                                     <FaChevronDown size={12} />
                                                 </div>
                                             </button>
@@ -146,7 +145,7 @@ export default function FaqSection() {
                                                         exit={{ height: 0, opacity: 0 }}
                                                         transition={{ duration: 0.25, ease: "easeInOut" }}
                                                     >
-                                                        <div className="text-[#5C6672] text-sm md:text-base leading-relaxed font-medium pt-0 pb-6 px-6 border-t border-gray-50 mt-1">
+                                                        <div className="text-[#5C6672] text-sm md:text-base leading-relaxed pt-4 pb-6 px-6 border-t border-[#0A2803]/10 mt-1">
                                                             {item.a}
                                                         </div>
                                                     </motion.div>
@@ -167,24 +166,22 @@ export default function FaqSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{ duration: 0.6 }}
-                    className="relative mt-20 rounded-3xl bg-[#0A2803] p-8 md:p-12 text-center overflow-hidden text-white shadow-xl border-t-4 border-[#EDDD5E]"
+                    className="relative mt-20 max-w-[1000px] mx-auto rounded-3xl bg-[#EDF2EC] p-8 md:p-12 text-center overflow-hidden"
                 >
-                    {/* Background Subtle Shape Overlay */}
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(91,140,81,0.2),transparent_50%)]"></div>
 
-                    <div className="relative z-10 max-w-xl mx-auto">
-                        <h3 className="text-2xl md:text-3xl font-black mb-2">Still have questions?</h3>
-                        <p className="text-white/70 font-medium mb-8">We’re right here to help you secure the ideal livestock solutions.</p>
+                    <div className="relative z-10 max-w-3xl mx-auto">
+                        <h3 className="text-2xl md:text-3xl font-bold text-[#0A2803] mb-2">Still have questions?</h3>
+                        <p className="section-text mb-8">We’re right here to help you secure the ideal livestock solutions.</p>
 
                         <div className="flex flex-wrap justify-center gap-4">
-                            <Link href="tel:+233244522879" className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all duration-300 text-sm">
+                            <Link href="tel:+233244522879" className="inline-flex items-center justify-center gap-2 px-8 h-[52px] rounded-full font-bold bg-white hover:border-[#5B8C51] text-[#0A2803] border border-[#0A2803]/15 transition-all duration-300 text-base">
                                 <FaPhoneAlt size={12} /> Call Now
                             </Link>
-                            <Link href="mailto:dibankosalifu@gmail.com" className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full font-bold bg-[#5B8C51] hover:bg-[#48703f] text-white transition-all duration-300 text-sm">
+                            <Link href="mailto:info@dibankofarms.com" className="inline-flex items-center justify-center gap-2 px-8 h-[52px] rounded-full font-bold bg-[#5B8C51] hover:bg-[#0A2803] text-white transition-all duration-300 text-base">
                                 <FaEnvelope size={12} /> Send Email
                             </Link>
-                            <a href="https://wa.me/233559563110" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full font-bold bg-[#25D366] hover:bg-[#1ebd57] text-white transition-all duration-300 text-sm">
-                                <Space><FaWhatsapp size={16} /> WhatsApp Us</Space>
+                            <a href="https://wa.me/233559563110" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-8 h-[52px] rounded-full font-bold bg-white hover:border-[#5B8C51] text-[#0A2803] border border-[#0A2803]/15 transition-all duration-300 text-base">
+                                <Space><FaWhatsapp size={18} className="text-[#25D366]" /> WhatsApp Us</Space>
                             </a>
                         </div>
                     </div>

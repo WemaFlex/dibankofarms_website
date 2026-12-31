@@ -38,7 +38,7 @@ export default function Breadcrumb({ slug }: { slug: string }) {
                     alt="Decorative Leaf"
                     width={100}
                     height={100}
-                    className="w-auto h-auto drop-shadow-xl"
+                    className="w-auto h-auto"
                 />
             </div>
 
@@ -49,7 +49,7 @@ export default function Breadcrumb({ slug }: { slug: string }) {
                     alt="Decorative Shape"
                     width={100}
                     height={100}
-                    className="w-auto h-auto drop-shadow-xl"
+                    className="w-auto h-auto"
                 />
             </div>
 
@@ -61,7 +61,7 @@ export default function Breadcrumb({ slug }: { slug: string }) {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="flex items-center justify-center gap-3 text-white/90 font-bold uppercase tracking-wider text-sm mb-3"
+                    className="flex items-center justify-center gap-3 text-white/90 font-semibold text-[15px] mb-3"
                 >
                     <li>
                         <Link href="/" className="hover:text-[#EDDD5E] transition-colors duration-300">
@@ -78,7 +78,7 @@ export default function Breadcrumb({ slug }: { slug: string }) {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-                    className="text-4xl md:text-5xl lg:text-6xl font-black text-white capitalize tracking-tight"
+                    className="text-4xl md:text-5xl lg:text-6xl font-bold text-white capitalize tracking-tight"
                 >
                     {slug}
                 </motion.h1>

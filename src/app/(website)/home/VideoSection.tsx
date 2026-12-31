@@ -66,7 +66,7 @@ export default function VideoSection() {
                             <span className="absolute w-20 h-20 md:w-28 md:h-28 bg-white rounded-full animate-ping opacity-40 duration-1000" />
 
                             {/* Main White Button */}
-                            <span className="relative w-20 h-20 md:w-28 md:h-28 bg-white rounded-full flex items-center justify-center shadow-[0_10px_40px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:scale-110">
+                            <span className="relative w-20 h-20 md:w-28 md:h-28 bg-white rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                                 <CaretRightFilled className="text-[#5B8C51] text-4xl md:text-5xl ml-2 group-hover:text-[#0A2803] transition-colors duration-300" />
                             </span>
                         </button>
@@ -100,7 +100,7 @@ export default function VideoSection() {
                             animate={{ scale: 1, opacity: 1, y: 0 }}
                             exit={{ scale: 0.95, opacity: 0, y: 20 }}
                             transition={{ duration: 0.4, type: "spring", bounce: 0.25 }}
-                            className="w-full max-w-6xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10 relative"
+                            className="w-full max-w-6xl aspect-video bg-black rounded-2xl overflow-hidden border border-white/10 relative"
                             onClick={(e) => e.stopPropagation()}
                         >
                             <iframe

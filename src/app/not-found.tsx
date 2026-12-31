@@ -1,30 +1,29 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
+import { Button } from "antd";
+import { ArrowRightOutlined } from "@ant-design/icons";
 import BreadCrum from "./components/BreadCrum";
 import Layout from "./(website)/layout";
 
-export default function CustomMouseCursor() {
+export default function NotFound() {
     return (
         <Layout>
             <BreadCrum slug="404 Page" />
 
-            <section className="error-section fix section-padding">
-                <div className="container">
-                    <div className="error-items">
-                        <div className="thumb wow fadeInUp" data-wow-delay=".2s">
-                            <img src="/assets/img/404.png" alt="img" />
-                        </div>
-                        <div className="content">
-                            <h2 className="wow fadeInUp" data-wow-delay=".3s">Page Not Found</h2>
-                            <p className="wow fadeInUp" data-wow-delay=".5s">
-                                Something went wrong, looks like this page doesn&apos;t exist anymore.
-                            </p>
-                            <a href="/" className="theme-btn wow fadeInUp" data-wow-delay=".6s">
-                                Go To Homepage
-                                <i className="far fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
+            <section className="section-space bg-white">
+                <div className="site-container flex flex-col items-center text-center">
+                    <Image src="/assets/img/404.png" alt="" width={771} height={434} className="w-full max-w-[640px] h-auto mb-10" />
+                    <h2 className="section-title mb-4">Page Not Found</h2>
+                    <p className="section-text mb-8">
+                        Something went wrong, looks like this page doesn&apos;t exist anymore.
+                    </p>
+                    <Link href="/">
+                        <Button type="primary" size="large" className="btn-main">
+                            Go To Homepage <ArrowRightOutlined />
+                        </Button>
+                    </Link>
                 </div>
             </section>
         </Layout>

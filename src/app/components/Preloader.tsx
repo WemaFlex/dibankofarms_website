@@ -1,38 +1,37 @@
-export default function Preloader() {
-    return (
-        <div id="preloader" className="preloader">
-            <div className="animation-preloader" >
-                <div className="spinner-wrapper ">
-                    <div className="spinner"></div>
-                    <img src="/assets/img/logo/black-logo-top.svg" alt="Logo" className="spinner-logo" />
-                </div>
-                <div className="logo-loading mt-5 text-center">
-                    <img
-                        width={300}
-                        src="/assets/img/logo/black-logo-bottom.svg"
-                        alt="Logo"
-                        className="preloader-custom-logo"
-                    />
-                </div>
-                <p className="text-center">Loading</p>
-            </div>
+"use client";
 
-            <div className="loader">
-                <div className="row">
-                    <div className="col-3 loader-section section-left">
-                        <div className="bg"></div>
-                    </div>
-                    <div className="col-3 loader-section section-left">
-                        <div className="bg"></div>
-                    </div>
-                    <div className="col-3 loader-section section-right">
-                        <div className="bg"></div>
-                    </div>
-                    <div className="col-3 loader-section section-right">
-                        <div className="bg"></div>
-                    </div>
-                </div>
+import { useLayoutEffect } from "react";
+
+// Must stay self-contained: it is also turned into text and run as an inline script.
+function startPreloader() {
+    const root = document.documentElement;
+    if (root.dataset.preloader) return;
+    let seen = false;
+    try {
+        seen = localStorage.getItem("preloaderSeen") === "1";
+        localStorage.setItem("preloaderSeen", "1");
+    } catch {}
+    root.dataset.preloader = seen ? "skip" : "show";
+    if (seen) return;
+    const start = Date.now();
+    const finish = () => {
+        setTimeout(() => { root.dataset.preloader = "done"; }, Math.max(0, 700 - (Date.now() - start)));
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", finish);
+    else finish();
+}
+
+export default function Preloader() {
+    // The "/" redirect page is rendered in the browser, where inline scripts do not run.
+    useLayoutEffect(startPreloader, []);
+
+    return (
+        <>
+            <div className="preloader" aria-hidden="true">
+                <img src="/assets/img/logo/black-logo.svg" alt="" width={130} height={130} />
             </div>
-        </div>
+            {/* Runs before React loads, so returning visitors never see a flash */}
+            <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `(${startPreloader.toString()})()` }} />
+        </>
     );
 }

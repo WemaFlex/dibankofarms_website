@@ -20,7 +20,7 @@ export default function ChooseUsSection() {
     };
 
     return (
-        <section className="relative py-16 md:py-24 bg-white overflow-hidden z-0">
+        <section className="relative section-space bg-white overflow-hidden z-0">
 
             {/* Floating Background Shape */}
             <motion.div
@@ -37,7 +37,7 @@ export default function ChooseUsSection() {
                 />
             </motion.div>
 
-            <div className="container mx-auto px-4 lg:px-8 max-w-[1300px]">
+            <div className="site-container">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
                     {/* LEFT COLUMN: OVERLAPPING IMAGES */}
@@ -49,7 +49,7 @@ export default function ChooseUsSection() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true, margin: "-50px" }}
                             transition={{ duration: 0.8, ease: "easeOut" }}
-                            className="absolute top-0 left-0 w-[85%] h-[80%] rounded-3xl overflow-hidden shadow-xl"
+                            className="absolute top-0 left-0 w-[85%] h-[80%] rounded-3xl overflow-hidden "
                         >
                             <Image
                                 src="/dsfassets/LivestockFeedProductSectionImg1.jpeg"
@@ -66,7 +66,7 @@ export default function ChooseUsSection() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-50px" }}
                             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                            className="absolute bottom-0 right-0 w-[55%] h-[55%] rounded-3xl overflow-hidden shadow-2xl border-[8px] border-white z-20"
+                            className="absolute bottom-0 right-0 w-[55%] h-[55%] rounded-3xl overflow-hidden border-[6px] border-white z-20"
                         >
                             <Image
                                 src="/dsfassets/Farm2.png"
@@ -86,13 +86,13 @@ export default function ChooseUsSection() {
                             animate={{ y: [0, -10, 0] }}
                             // @ts-ignore
                             transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", delay: 0.5 }}
-                            className="absolute top-[60%] left-[-10px] md:left-[-30px] -translate-y-1/2 bg-white px-6 py-5 rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.12)] z-30 flex items-center gap-4"
+                            className="absolute top-[60%] left-[-10px] md:left-[-30px] -translate-y-1/2 bg-white px-5 py-4 rounded-2xl z-30 flex items-center gap-4"
                         >
-                            <div className="w-14 h-14 bg-[#EDDD5E] text-[#0A2803] rounded-full flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
+                            <div className="w-14 h-14 bg-[#EDDD5E] text-[#0A2803] rounded-full flex items-center justify-center text-2xl flex-shrink-0">
                                 <FaStar />
                             </div>
                             <div>
-                                <h4 className="text-[#0A2803] font-black text-[17px] leading-tight mb-1">
+                                <h4 className="text-[#0A2803] font-bold text-[17px] leading-tight mb-1">
                                     Premium Grade <br /> Farm Products
                                 </h4>
                             </div>
@@ -103,20 +103,17 @@ export default function ChooseUsSection() {
                     <div className="flex flex-col">
 
                         <motion.div custom={0} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariants}>
-                            <span className="flex items-center gap-2 text-[#404A3D] font-bold text-xs uppercase tracking-wider mb-3">
-                                <Image src="/assets/img/sub-title.svg" alt="Leaf Icon" width={14} height={14} />
-                                Why Choose Us
-                            </span>
-                            <h2 className="text-3xl md:text-4xl lg:text-[42px] font-black text-[#0A2803] leading-[1.15] mb-5">
+                            <span className="section-label"><Image src="/assets/img/sub-title.svg" alt="" width={18} height={18} /> Why Choose Us</span>
+                            <h2 className="section-title mb-5">
                                 Committed to Quality Farming & Feed Production in Ejura
                             </h2>
                         </motion.div>
 
-                        <motion.p custom={1} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariants} className="text-[#5B8C51] text-[18px] font-bold leading-relaxed mb-4">
+                        <motion.p custom={1} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariants} className="text-[#5B8C51] text-[18px] font-semibold leading-relaxed mb-4">
                             At Dibanko Salifu Farms, we believe that sustainable agriculture is the foundation of a healthy community and a thriving economy.
                         </motion.p>
 
-                        <motion.p custom={2} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariants} className="text-[#5C6672] text-base leading-relaxed font-medium mb-10">
+                        <motion.p custom={2} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariants} className="section-text mb-10">
                             From the rich soil where we cultivate our maize and beans, to the strict health standards of our goat herds and the precision of our feed pellet production, every step is managed with care. As a proudly Ghanaian startup, we are dedicated to providing ethical, reliable, and farm-fresh solutions that reduce environmental impact while boosting your yields.
                         </motion.p>
 
@@ -127,9 +124,9 @@ export default function ChooseUsSection() {
                             <motion.div custom={3} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariants}>
                                 <div className="flex justify-between items-end mb-2">
                                     <h6 className="text-[#0A2803] font-bold text-[16px] m-0">Sustainable Agriculture</h6>
-                                    <span className="text-[#5B8C51] font-black text-[16px]">95%</span>
+                                    <span className="text-[#5B8C51] font-bold text-[16px]">95%</span>
                                 </div>
-                                <div className="w-full h-2.5 bg-[#EDF2EC] rounded-full overflow-hidden">
+                                <div className="w-full h-1.5 bg-[#EDF2EC] rounded-full overflow-hidden">
                                     <motion.div
                                         initial={{ width: 0 }}
                                         whileInView={{ width: "95%" }}
@@ -147,9 +144,9 @@ export default function ChooseUsSection() {
                             <motion.div custom={4} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariants}>
                                 <div className="flex justify-between items-end mb-2">
                                     <h6 className="text-[#0A2803] font-bold text-[16px] m-0">Livestock & Feed Quality</h6>
-                                    <span className="text-[#5B8C51] font-black text-[16px]">98%</span>
+                                    <span className="text-[#5B8C51] font-bold text-[16px]">98%</span>
                                 </div>
-                                <div className="w-full h-2.5 bg-[#EDF2EC] rounded-full overflow-hidden">
+                                <div className="w-full h-1.5 bg-[#EDF2EC] rounded-full overflow-hidden">
                                     <motion.div
                                         initial={{ width: 0 }}
                                         whileInView={{ width: "98%" }}

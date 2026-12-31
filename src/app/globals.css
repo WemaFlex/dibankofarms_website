@@ -9,3 +9,45 @@
     font-family: var(--font-nunito), sans-serif !important;
   }
 }
+
+/* Shared section styles: agron-html Home 1 sizes, with lighter weights and buttons */
+:root {
+  --site-width: 1320px;
+  --section-space: 80px;
+  --title-size: 34px;
+}
+@media (min-width: 768px) { :root { --section-space: 100px; --title-size: 42px; } }
+@media (min-width: 1200px) { :root { --section-space: 120px; --title-size: 48px; } }
+
+.site-container { width: 100%; max-width: calc(var(--site-width) + 48px); margin-inline: auto; padding-inline: 24px; }
+.section-space { padding-block: var(--section-space); }
+.section-label { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #404A3D; font-size: 15px; line-height: 24px; font-weight: 600; }
+.section-label.is-centered { justify-content: center; }
+.section-title { color: #0A2803; font-size: var(--title-size); line-height: 1.2; font-weight: 700; text-wrap: balance; }
+.section-text { color: #5C6672; font-size: 16px; line-height: 1.7; font-weight: 400; }
+
+/* Ant Design's own styles load after Tailwind, so button colours and padding are set here */
+.ant-btn.btn-main { gap: 10px; height: 52px; padding-inline: 32px; border: 0; border-radius: 82px; font-size: 16px; font-weight: 700; background: #5B8C51; color: #fff; }
+.ant-btn.btn-main:not(:disabled):hover { background: #0A2803; color: #fff; }
+.ant-btn.btn-main.is-yellow { background: #EDDD5E; color: #0A2803; }
+.ant-btn.btn-main.is-yellow:not(:disabled):hover { background: #0A2803; color: #fff; }
+.ant-btn.btn-main.is-outline { background: transparent; color: #fff; border: 1px solid #fff; }
+.ant-btn.btn-main.is-outline:not(:disabled):hover { background: #fff; color: #0A2803; }
+.ant-btn.btn-main.is-compact { height: 44px; padding-inline: 24px; }
+
+/* Equal-height product cards */
+#products .slick-track { display: flex; }
+#products .slick-slide { height: auto; }
+#products .slick-slide > div, #products .slick-slide > div > div { height: 100%; }
+
+/* First-visit preloader. The 2.5s animation hides it even when scripts fail. */
+.preloader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #fff; transition: opacity 0.4s ease, visibility 0.4s; animation: preloader-hide 0.4s ease 2.5s forwards; }
+.preloader img { animation: preloader-pulse 1.4s ease-in-out infinite; }
+[data-preloader="done"] .preloader { opacity: 0; visibility: hidden; pointer-events: none; }
+[data-preloader="skip"] .preloader { display: none; }
+@keyframes preloader-hide { to { opacity: 0; visibility: hidden; } }
+@keyframes preloader-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+  .preloader { transition: none; }
+  .preloader img { animation: none; }
+}
