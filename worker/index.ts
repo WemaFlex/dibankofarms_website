@@ -84,6 +84,8 @@ function buildEmail(form: unknown, values: Record<string, string>, env: Env) {
 }
 
 const MAX_TOKEN_LENGTH = 2048;
+// Failures the visitor can fix by redoing the check. Any other failure is on our side or Cloudflare's.
+const TOKEN_ERRORS = ["missing-input-response", "invalid-input-response", "timeout-or-duplicate"];
 
 interface SiteverifyResult {
   success: boolean;
@@ -108,8 +110,10 @@ async function checkToken(
     // Cloudflare's test keys return no action. A real secret never sets this flag.
     const isRightForm = result.action === form || result.metadata?.result_with_testing_key === true;
     if (result.success === true && isRightForm) return "passed";
-    console.error("forms: Turnstile rejected the token", result["error-codes"]);
-    return "rejected";
+    const codes = result["error-codes"] ?? [];
+    console.error("forms: Turnstile did not accept the token", codes);
+    const isBadToken = codes.length > 0 && codes.every((code) => TOKEN_ERRORS.includes(code));
+    return result.success === true || isBadToken ? "rejected" : "unavailable";
   } catch {
     console.error("forms: Turnstile could not be reached");
     return "unavailable";
