@@ -33,7 +33,7 @@ export default function OurStorySection() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true, margin: "-50px" }}
                             transition={{ duration: 0.8, ease: "easeOut" }}
-                            className="relative w-full h-full rounded-2xl overflow-hidden "
+                            className="relative w-full h-full rounded-sm overflow-hidden "
                         >
                             <Image
                                 src="/dsfassets/CropFarming1.png"
@@ -53,7 +53,7 @@ export default function OurStorySection() {
                             animate={{ y: [0, -12, 0] }}
                             // @ts-ignore - Framer motion type quirk with repeating animations
                             transition={{ repeat: Infinity, duration: 6, ease: "easeInOut", delay: 0.4 }}
-                            className="absolute -bottom-8 -right-4 md:bottom-8 md:-right-8 bg-white p-6 rounded-2xl max-w-[260px] z-20"
+                            className="absolute -bottom-8 -right-4 md:bottom-8 md:-right-8 bg-white p-6 rounded-sm max-w-[260px] z-20"
                         >
                             <div className="flex items-center gap-4 mb-3">
                                 <div className="w-12 h-12 bg-[#EDDD5E]/20 text-[#0A2803] rounded-full flex items-center justify-center text-2xl flex-shrink-0">

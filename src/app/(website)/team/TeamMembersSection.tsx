@@ -77,7 +77,7 @@ export default function TeamMembersSection() {
                             <div className="group h-full flex flex-col items-center">
 
                                 {/* Image Container */}
-                                <div className="relative w-full h-[320px] md:h-[360px] rounded-2xl overflow-hidden transition-all duration-300 z-0">
+                                <div className="relative w-full h-[320px] md:h-[360px] rounded-sm overflow-hidden transition-all duration-300 z-0">
                                     <Image
                                         src={member.image}
                                         alt={member.name}
@@ -106,7 +106,7 @@ export default function TeamMembersSection() {
                                 </div>
 
                                 {/* Floating Info Box */}
-                                <div className="relative z-10 bg-white w-[88%] rounded-xl border border-[#0A2803]/10 p-5 -mt-10 text-center group-hover:-translate-y-2 transition-transform duration-300">
+                                <div className="relative z-10 bg-white w-[88%] rounded-sm border border-[#0A2803]/10 p-5 -mt-10 text-center group-hover:-translate-y-2 transition-transform duration-300">
                                     <p className="text-[#5B8C51] font-semibold text-[13px] mb-1">
                                         {member.role}
                                     </p>

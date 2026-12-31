@@ -12,7 +12,7 @@ export default function FarmInnovations() {
 
                     {/* INNOVATION 1: NUTRI PELLETS */}
                     <div className="col-xl-6 col-lg-6 col-md-12 wow fadeInUp" data-wow-delay=".3s">
-                        <div className="service-box-items h-100 p-5 bg-light rounded" style={{ borderTop: "5px solid #4CAF50" }}>
+                        <div className="service-box-items h-100 p-5 bg-light rounded-sm" style={{ borderTop: "5px solid #4CAF50" }}>
                             <div className="icon mb-4">
                                 <i className="flaticon-leaf fa-3x text-success"></i>
                             </div>
@@ -32,7 +32,7 @@ export default function FarmInnovations() {
 
                     {/* INNOVATION 2: JUNCAO GRASS & HAY */}
                     <div className="col-xl-6 col-lg-6 col-md-12 wow fadeInUp" data-wow-delay=".5s">
-                        <div className="service-box-items h-100 p-5 bg-light rounded" style={{ borderTop: "5px solid #FF9800" }}>
+                        <div className="service-box-items h-100 p-5 bg-light rounded-sm" style={{ borderTop: "5px solid #FF9800" }}>
                             <div className="icon mb-4">
                                 <i className="flaticon-farmer fa-3x text-warning"></i>
                             </div>

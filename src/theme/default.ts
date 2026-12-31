@@ -19,7 +19,10 @@ const theme: ThemeConfig = {
     fontSizeHeading3: 24,
     
     // Container metrics
-    borderRadius: 8,
+    // One corner size for the whole site. In classes, use rounded-sm (also 4px).
+    borderRadius: 4,
+    borderRadiusLG: 4,
+    borderRadiusSM: 4,
     boxShadow: 'none',
     boxShadowSecondary: 'none',
     boxShadowTertiary: 'none',
@@ -28,9 +31,6 @@ const theme: ThemeConfig = {
   components: {
     Button: {
       controlHeightLG: 52,
-      borderRadius: 4,
-      borderRadiusLG: 4,
-      borderRadiusSM: 4,
       fontWeight: 700,
       defaultShadow: 'none',
       primaryShadow: 'none',
@@ -38,7 +38,6 @@ const theme: ThemeConfig = {
     },
     Card: {
       colorBgContainer: '#EDF2EC', // --bg
-      borderRadiusLG: 12,
     }
   },
 };

@@ -72,7 +72,7 @@ export default function CounterSection() {
                   Exact matched Icon Box: 
                   102px width/height, 28px border radius, 1px dashed border 
                 */}
-                                <div className="w-[76px] h-[76px] flex-shrink-0 border border-dashed border-[#5B8C51] rounded-[22px] flex items-center justify-center text-[34px] text-[#5B8C51] bg-transparent transition-all duration-400">
+                                <div className="w-[76px] h-[76px] flex-shrink-0 border border-dashed border-[#5B8C51] rounded-sm flex items-center justify-center text-[34px] text-[#5B8C51] bg-transparent transition-all duration-400">
                                     {/* The Horizontal Flip Animation (-scale-x-100) on group hover */}
                                     <span className="transform transition-transform duration-500 group-hover:-scale-x-100">
                                         {counter.icon}

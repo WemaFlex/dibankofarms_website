@@ -64,7 +64,7 @@ export default function OrganizationalStructure() {
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
             variants={deptVariants}
-            className="relative z-10 group bg-white rounded-2xl border border-[#0A2803]/10 p-8 text-center h-full flex flex-col items-center justify-start transition-all duration-500 overflow-hidden cursor-default hover:-translate-y-1"
+            className="relative z-10 group bg-white rounded-sm border border-[#0A2803]/10 p-8 text-center h-full flex flex-col items-center justify-start transition-all duration-500 overflow-hidden cursor-default hover:-translate-y-1"
         >
             <div className="absolute inset-0 bg-[#EDF2EC] opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
             <div className="relative z-10 w-16 h-16 mb-5 bg-[#F9FCF8] group-hover:bg-white text-[#5B8C51] rounded-full flex items-center justify-center text-2xl transition-all duration-500 group-hover:scale-110 ">
@@ -144,7 +144,7 @@ export default function OrganizationalStructure() {
                         className="w-full max-w-md cursor-pointer relative z-20"
                         whileHover={{ scale: 1.05 }}
                     >
-                        <div className="relative bg-white rounded-2xl border border-[#0A2803]/10 p-8 text-center overflow-hidden group">
+                        <div className="relative bg-white rounded-sm border border-[#0A2803]/10 p-8 text-center overflow-hidden group">
                             <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#EDDD5E] to-[#d4c54b]"></div>
                             <div className="relative z-10">
                                 <div className="w-16 h-16 mx-auto bg-[#EDDD5E]/10 group-hover:bg-[#EDDD5E] text-[#EDDD5E] group-hover:text-[#0A2803] rounded-full flex items-center justify-center text-3xl mb-5 transition-all duration-500 ">
@@ -167,7 +167,7 @@ export default function OrganizationalStructure() {
                         className="w-full max-w-md cursor-pointer relative z-20"
                         whileHover={{ scale: 1.05 }}
                     >
-                        <div className="relative bg-white rounded-2xl border border-[#0A2803]/10 p-8 text-center overflow-hidden group">
+                        <div className="relative bg-white rounded-sm border border-[#0A2803]/10 p-8 text-center overflow-hidden group">
                             <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#5B8C51] to-[#3a6332]"></div>
                             <div className="relative z-10">
                                 <div className="w-16 h-16 mx-auto bg-[#EDF2EC] group-hover:bg-[#5B8C51] text-[#5B8C51] group-hover:text-white rounded-full flex items-center justify-center text-3xl mb-5 transition-all duration-500 ">

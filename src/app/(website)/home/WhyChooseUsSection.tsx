@@ -68,7 +68,7 @@ export default function ChooseUsSection() {
                     {/* LEFT SIDE: Floating Image Cluster */}
                     <div className={`relative h-[500px] sm:h-[600px] lg:h-[640px] w-full transition-all duration-1000 transform ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-16"}`}>
 
-                        <div className="absolute top-0 left-0 w-[80%] h-[80%] rounded-[32px] overflow-hidden z-10">
+                        <div className="absolute top-0 left-0 w-[80%] h-[80%] rounded-sm overflow-hidden z-10">
                             <Image
                                 src="/dsfassets/images/PHOTO-2026-06-25-22-02-13.jpg"
                                 alt="Dibanko Salifu Farming"
@@ -78,7 +78,7 @@ export default function ChooseUsSection() {
                             />
                         </div>
 
-                        <div className="absolute bottom-0 right-0 w-[55%] h-[55%] rounded-[32px] overflow-hidden border-[6px] border-[#EDF2EC] z-20">
+                        <div className="absolute bottom-0 right-0 w-[55%] h-[55%] rounded-sm overflow-hidden border-[6px] border-[#EDF2EC] z-20">
                             <Image
                                 src="/dsfassets/Generalimg1.jpeg"
                                 alt="Quality Feed Production"
@@ -88,7 +88,7 @@ export default function ChooseUsSection() {
                             />
                         </div>
 
-                        <div className="absolute top-[15%] sm:top-[20%] -right-4 sm:-right-8 bg-white p-3 sm:p-4 rounded-2xl flex items-center gap-4 z-30 animate-float border border-[#5B8C51]/10">
+                        <div className="absolute top-[15%] sm:top-[20%] -right-4 sm:-right-8 bg-white p-3 sm:p-4 rounded-sm flex items-center gap-4 z-30 animate-float border border-[#5B8C51]/10">
                             <div className="w-12 h-12 sm:w-14 sm:h-14 bg-[#EDDD5E] rounded-full flex items-center justify-center flex-shrink-0">
                                 <img src="/assets/img/home-1/choose/ratting-icon.png" alt="Star Rating" className="w-6 sm:w-7" />
                             </div>

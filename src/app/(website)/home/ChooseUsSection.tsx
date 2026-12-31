@@ -49,7 +49,7 @@ export default function ChooseUsSection() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true, margin: "-50px" }}
                             transition={{ duration: 0.8, ease: "easeOut" }}
-                            className="absolute top-0 left-0 w-[85%] h-[80%] rounded-3xl overflow-hidden "
+                            className="absolute top-0 left-0 w-[85%] h-[80%] rounded-sm overflow-hidden "
                         >
                             <Image
                                 src="/dsfassets/LivestockFeedProductSectionImg1.jpeg"
@@ -66,7 +66,7 @@ export default function ChooseUsSection() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-50px" }}
                             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                            className="absolute bottom-0 right-0 w-[55%] h-[55%] rounded-3xl overflow-hidden border-[6px] border-white z-20"
+                            className="absolute bottom-0 right-0 w-[55%] h-[55%] rounded-sm overflow-hidden border-[6px] border-white z-20"
                         >
                             <Image
                                 src="/dsfassets/Farm2.png"
@@ -86,7 +86,7 @@ export default function ChooseUsSection() {
                             animate={{ y: [0, -10, 0] }}
                             // @ts-ignore
                             transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", delay: 0.5 }}
-                            className="absolute top-[60%] left-[-10px] md:left-[-30px] -translate-y-1/2 bg-white px-5 py-4 rounded-2xl z-30 flex items-center gap-4"
+                            className="absolute top-[60%] left-[-10px] md:left-[-30px] -translate-y-1/2 bg-white px-5 py-4 rounded-sm z-30 flex items-center gap-4"
                         >
                             <div className="w-14 h-14 bg-[#EDDD5E] text-[#0A2803] rounded-full flex items-center justify-center text-2xl flex-shrink-0">
                                 <FaStar />

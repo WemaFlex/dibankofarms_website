@@ -27,7 +27,7 @@ export default function Header() {
     ];
 
     return (
-        <header className={`w-full z-50 transition-all duration-300 ${isScrolled ? "fixed top-0 bg-white border-b border-[#0A2803]/10 py-3 lg:py-0" : "relative bg-transparent py-3 lg:py-5"}`}>
+        <header className={`w-full z-50 py-2 lg:py-1 transition-all duration-300 ${isScrolled ? "fixed top-0 bg-white border-b border-[#0A2803]/10" : "relative bg-transparent"}`}>
             <div className="site-container flex items-center justify-between relative">
 
                 {/* Mobile Logo - Perfectly Centered */}
@@ -44,7 +44,7 @@ export default function Header() {
 
                 {/* Desktop Logo - Locked to the Left */}
                 <Link href="/" className="lg:flex hidden items-center">
-                    <Image src="/assets/img/logo/black-logo.svg" alt="Dibanko Farms" height={80} width={80} />
+                    <Image src="/assets/img/logo/black-logo.svg" alt="Dibanko Farms" height={80} width={80} className="h-12 w-auto" />
                 </Link>
 
                 {/* Desktop Navigation - Perfectly Centered on Desktop Screens */}

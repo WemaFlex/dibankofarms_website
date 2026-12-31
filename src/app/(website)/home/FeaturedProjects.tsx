@@ -39,7 +39,7 @@ export default function FeaturedProjectsSection() {
         // Changed background to bg-white to provide clear visual separation
         <section id="projects" className="relative section-space bg-white" ref={sectionRef}>
 
-            {/* INJECTED CUSTOM ANIMATIONS & PILL TAB STYLES */}
+            {/* INJECTED CUSTOM ANIMATIONS & TAB STYLES */}
             <style dangerouslySetInnerHTML={{
                 __html: `
                 @keyframes smoothSlideFade {
@@ -50,13 +50,13 @@ export default function FeaturedProjectsSection() {
                     animation: smoothSlideFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
                 }
                 
-                /* Override Ant Design Tabs to create premium pill buttons */
+                /* Override Ant Design Tabs to match the 4px buttons */
                 .custom-pill-tabs .ant-tabs-nav::before {
                     display: none !important;
                 }
                 .custom-pill-tabs .ant-tabs-tab {
                     padding: 10px 24px !important;
-                    border-radius: 50px !important;
+                    border-radius: 4px !important;
                     margin: 0 4px !important;
                     transition: all 0.3s ease !important;
                     background-color: transparent;
@@ -151,7 +151,7 @@ export default function FeaturedProjectsSection() {
                                         </div>
 
                                         {/* Image Column with Complex Hover Zoom */}
-                                        <div className="relative h-[350px] md:h-[450px] w-full rounded-[24px] overflow-hidden group cursor-pointer">
+                                        <div className="relative h-[350px] md:h-[450px] w-full rounded-sm overflow-hidden group cursor-pointer">
                                             <div className="absolute inset-0 bg-black/10 z-10 group-hover:bg-transparent transition-colors duration-700"></div>
                                             <Image
                                                 src={project.image}
