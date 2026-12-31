@@ -27,7 +27,7 @@
 .section-text { color: #5C6672; font-size: 16px; line-height: 1.7; font-weight: 400; }
 
 /* Ant Design's own styles load after Tailwind, so button colours and padding are set here */
-.ant-btn.btn-main { gap: 10px; height: 52px; padding-inline: 32px; border: 0; border-radius: 82px; font-size: 16px; font-weight: 700; background: #5B8C51; color: #fff; }
+.ant-btn.btn-main { gap: 10px; height: 52px; padding-inline: 32px; border: 0; font-size: 16px; font-weight: 700; background: #5B8C51; color: #fff; }
 .ant-btn.btn-main:not(:disabled):hover { background: #0A2803; color: #fff; }
 .ant-btn.btn-main.is-yellow { background: #EDDD5E; color: #0A2803; }
 .ant-btn.btn-main.is-yellow:not(:disabled):hover { background: #0A2803; color: #fff; }

@@ -28,7 +28,9 @@ const theme: ThemeConfig = {
   components: {
     Button: {
       controlHeightLG: 52,
-      borderRadiusLG: 82,  // Matches your rounded pill buttons
+      borderRadius: 4,
+      borderRadiusLG: 4,
+      borderRadiusSM: 4,
       fontWeight: 700,
       defaultShadow: 'none',
       primaryShadow: 'none',

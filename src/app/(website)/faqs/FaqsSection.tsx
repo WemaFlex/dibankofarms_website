@@ -174,13 +174,13 @@ export default function FaqSection() {
                         <p className="section-text mb-8">We’re right here to help you secure the ideal livestock solutions.</p>
 
                         <div className="flex flex-wrap justify-center gap-4">
-                            <Link href="tel:+233244522879" className="inline-flex items-center justify-center gap-2 px-8 h-[52px] rounded-full font-bold bg-white hover:border-[#5B8C51] text-[#0A2803] border border-[#0A2803]/15 transition-all duration-300 text-base">
+                            <Link href="tel:+233244522879" className="inline-flex items-center justify-center gap-2 px-8 h-[52px] rounded font-bold bg-white hover:border-[#5B8C51] text-[#0A2803] border border-[#0A2803]/15 transition-all duration-300 text-base">
                                 <FaPhoneAlt size={12} /> Call Now
                             </Link>
-                            <Link href="mailto:info@dibankofarms.com" className="inline-flex items-center justify-center gap-2 px-8 h-[52px] rounded-full font-bold bg-[#5B8C51] hover:bg-[#0A2803] text-white transition-all duration-300 text-base">
+                            <Link href="mailto:info@dibankofarms.com" className="inline-flex items-center justify-center gap-2 px-8 h-[52px] rounded font-bold bg-[#5B8C51] hover:bg-[#0A2803] text-white transition-all duration-300 text-base">
                                 <FaEnvelope size={12} /> Send Email
                             </Link>
-                            <a href="https://wa.me/233559563110" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-8 h-[52px] rounded-full font-bold bg-white hover:border-[#5B8C51] text-[#0A2803] border border-[#0A2803]/15 transition-all duration-300 text-base">
+                            <a href="https://wa.me/233559563110" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-8 h-[52px] rounded font-bold bg-white hover:border-[#5B8C51] text-[#0A2803] border border-[#0A2803]/15 transition-all duration-300 text-base">
                                 <Space><FaWhatsapp size={18} className="text-[#25D366]" /> WhatsApp Us</Space>
                             </a>
                         </div>
