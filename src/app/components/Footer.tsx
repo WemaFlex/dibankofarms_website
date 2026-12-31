@@ -1,12 +1,28 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Input } from "antd";
+import { Button, Input, Space } from "antd";
+import { useMutation } from "@tanstack/react-query";
+import { FormSubmitError, submitForm } from "@/actions/forms";
 import { EnvironmentFilled, MailFilled, PhoneFilled, FacebookFilled, YoutubeOutlined, InstagramOutlined, TikTokOutlined, WhatsAppOutlined } from "@ant-design/icons";
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
+    const [email, setEmail] = useState("");
+    const { mutate, isPending, isSuccess, isError, error } = useMutation({
+        mutationFn: submitForm,
+        networkMode: "always",
+    });
+    const isInvalidEmail = error instanceof FormSubmitError && error.fields.includes("email");
+
+    const handleSubscribe = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (isPending) return;
+        const website = String(new FormData(e.currentTarget).get("website") ?? "");
+        mutate({ form: "newsletter", email, website }, { onSuccess: () => setEmail("") });
+    };
 
     return (
         <footer className="relative bg-[#0A2803] text-white pt-20 pb-0 bg-cover bg-center" style={{ backgroundImage: "url('/dsfassets/images/PHOTO-2026-07-04-15-08-54.jpg')" }}>
@@ -23,14 +39,37 @@ export default function Footer() {
                     <div className="flex flex-col md:flex-row items-center gap-6 w-full lg:w-auto">
                         <h3 className="font-bold text-xl lg:text-2xl text-center md:text-left">Subscribe To Our Newsletter</h3>
 
-                        {/* Ant Design Search Input styled as a Subscribe bar */}
-                        <Input.Search
-                            placeholder="Your email address"
-                            enterButton="Subscribe"
-                            size="large"
-                            className="max-w-md w-full"
-                            style={{ borderRadius: 8 }}
-                        />
+                        <form onSubmit={handleSubscribe} className="max-w-md w-full">
+                            <Space.Compact size="large" block>
+                                <Input
+                                    type="email"
+                                    name="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    placeholder="Your email address"
+                                    aria-label="Your email address"
+                                    aria-invalid={isInvalidEmail}
+                                    maxLength={254}
+                                    required
+                                />
+                                <Button type="primary" htmlType="submit" loading={isPending} disabled={isPending}>
+                                    {isPending ? "Sending..." : "Subscribe"}
+                                </Button>
+                            </Space.Compact>
+                            <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                            <div role="status" className="text-[#EDDD5E] font-bold">
+                                {isSuccess && <p className="mt-3">Thank you for subscribing.</p>}
+                            </div>
+                            {isError && (
+                                <p role="alert" className="mt-3 text-red-300 font-bold">
+                                    {isInvalidEmail ? (
+                                        "Please enter a valid email address."
+                                    ) : (
+                                        <>Sorry, we could not sign you up. Please try again, or email us at <a href="mailto:info@dibankofarms.com" className="underline">info@dibankofarms.com</a>.</>
+                                    )}
+                                </p>
+                            )}
+                        </form>
                     </div>
                 </div>
 

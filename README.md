@@ -50,3 +50,25 @@ live site.
 
 To preview the build on the Workers runtime, run `npm run build`, then
 `npx wrangler dev`.
+
+## Contact form and newsletter signup
+
+Both forms post to `/api/forms`, handled by `worker/index.ts`, which emails
+`info@dibankofarms.com` through Resend. Every other path is a static file.
+
+The Worker needs a Resend API key with permission to send from `dibankofarms.com`:
+
+- **Production:** run `npx wrangler secret put RESEND_API_KEY`, or add it as a secret
+  under the Worker's **Settings** > **Variables and Secrets**.
+- **Local:** set `RESEND_API_KEY` in `.env.local`, which git ignores. Do not create a
+  `.dev.vars` file: Wrangler would then ignore `.env.local`.
+
+The addresses are `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`, set under `vars` in
+`wrangler.jsonc`. The same names in `.env.local` override them locally.
+
+Never give the key a `NEXT_PUBLIC_` name or put it in `.env.production`: both end up
+in the browser bundle or the repository.
+
+`npm run dev` does not run the Worker, so the forms show their error message there.
+Use `npm run build` and `npx wrangler dev` to test them. With a key in `.env.local`,
+this sends real email.

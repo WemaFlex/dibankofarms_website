@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Button } from "antd";
 import { SendOutlined } from "@ant-design/icons";
 import { FaLeaf } from "react-icons/fa";
+import { useMutation } from "@tanstack/react-query";
+import { FormSubmitError, submitForm, type ContactFormData } from "@/actions/forms";
 
 export default function ContactSection() {
     const [isVisible, setIsVisible] = useState(false);
@@ -21,6 +23,21 @@ export default function ContactSection() {
         if (sectionRef.current) observer.observe(sectionRef.current);
         return () => observer.disconnect();
     }, []);
+
+    // Without "always", an offline visitor would wait on a paused request instead of seeing an error.
+    const { mutate, isPending, isSuccess, isError, error } = useMutation({
+        mutationFn: submitForm,
+        networkMode: "always",
+    });
+    const invalidFields = error instanceof FormSubmitError ? error.fields : [];
+
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (isPending) return;
+        const form = e.currentTarget;
+        const fields = Object.fromEntries(new FormData(form)) as Omit<ContactFormData, "form">;
+        mutate({ form: "contact", ...fields }, { onSuccess: () => form.reset() });
+    };
 
     // Reusable styling for the form inputs
     const inputClasses = "w-full bg-[#EDF2EC]/60 border border-transparent focus:border-[#5B8C51] focus:bg-white focus:ring-4 focus:ring-[#5B8C51]/15 rounded-2xl px-6 py-4 text-[#0A2803] font-medium placeholder:text-[#5C6672]/60 outline-none transition-all duration-300";
@@ -78,10 +95,9 @@ export default function ContactSection() {
 
                         {/* The Form */}
                         <form
-                            action="#"
                             id="contact-form"
                             className="flex flex-col gap-5"
-                            onSubmit={(e) => e.preventDefault()}
+                            onSubmit={handleSubmit}
                         >
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                                 {/* Name Input */}
@@ -89,7 +105,7 @@ export default function ContactSection() {
                                     className={`transition-all duration-700 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
                                     style={{ transitionDelay: '100ms' }}
                                 >
-                                    <input type="text" name="name" placeholder="Enter name" className={inputClasses} required />
+                                    <input type="text" name="name" placeholder="Enter name" aria-label="Name" aria-invalid={invalidFields.includes("name")} maxLength={100} className={inputClasses} required />
                                 </div>
 
                                 {/* Email Input */}
@@ -97,7 +113,7 @@ export default function ContactSection() {
                                     className={`transition-all duration-700 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
                                     style={{ transitionDelay: '200ms' }}
                                 >
-                                    <input type="email" name="email" placeholder="Enter email" className={inputClasses} required />
+                                    <input type="email" name="email" placeholder="Enter email" aria-label="Email" aria-invalid={invalidFields.includes("email")} maxLength={254} className={inputClasses} required />
                                 </div>
                             </div>
 
@@ -107,7 +123,7 @@ export default function ContactSection() {
                                     className={`transition-all duration-700 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
                                     style={{ transitionDelay: '300ms' }}
                                 >
-                                    <input type="tel" name="phone" placeholder="Phone number" className={inputClasses} />
+                                    <input type="tel" name="phone" placeholder="Phone number" aria-label="Phone number" aria-invalid={invalidFields.includes("phone")} maxLength={30} className={inputClasses} />
                                 </div>
 
                                 {/* Subject Input */}
@@ -115,7 +131,7 @@ export default function ContactSection() {
                                     className={`transition-all duration-700 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
                                     style={{ transitionDelay: '400ms' }}
                                 >
-                                    <input type="text" name="subject" placeholder="Your subject" className={inputClasses} required />
+                                    <input type="text" name="subject" placeholder="Your subject" aria-label="Subject" aria-invalid={invalidFields.includes("subject")} maxLength={150} className={inputClasses} required />
                                 </div>
                             </div>
 
@@ -128,10 +144,16 @@ export default function ContactSection() {
                                     name="message"
                                     id="message"
                                     placeholder="Write a message..."
+                                    aria-label="Message"
+                                    aria-invalid={invalidFields.includes("message")}
+                                    maxLength={5000}
                                     className={`${inputClasses} min-h-[160px] resize-y`}
                                     required
                                 ></textarea>
                             </div>
+
+                            {/* Spam trap: people never see this field, so only bots fill it */}
+                            <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
                             {/* Submit Button */}
                             <div
@@ -142,11 +164,26 @@ export default function ContactSection() {
                                     htmlType="submit"
                                     type="primary"
                                     size="large"
+                                    loading={isPending}
+                                    disabled={isPending}
                                     className="bg-[#5B8C51] hover:!bg-[#0A2803] border-none px-10 h-14 rounded-full text-[16px] flex items-center gap-3 font-bold shadow-[0_10px_20px_rgba(91,140,81,0.2)] hover:-translate-y-1 transition-transform duration-300 w-fit"
                                 >
-                                    Send Your Message <SendOutlined className="-rotate-45" />
+                                    {isPending ? "Sending..." : <>Send Your Message <SendOutlined className="-rotate-45" /></>}
                                 </Button>
                             </div>
+
+                            <div role="status" className="text-[#0A2803] font-bold">
+                                {isSuccess && "Thank you. Your message has been sent and our team will get back to you soon."}
+                            </div>
+                            {isError && (
+                                <p role="alert" className="text-red-700 font-bold">
+                                    {invalidFields.length > 0 ? (
+                                        <>Please check these fields and try again: {invalidFields.join(", ")}.</>
+                                    ) : (
+                                        <>Sorry, your message could not be sent. Please try again, or email us at <a href="mailto:info@dibankofarms.com" className="underline">info@dibankofarms.com</a>.</>
+                                    )}
+                                </p>
+                            )}
                         </form>
                     </div>
 
