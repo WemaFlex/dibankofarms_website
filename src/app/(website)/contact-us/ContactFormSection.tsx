@@ -36,7 +36,7 @@ export default function ContactDetailsSection() {
 
                     {/* CARD 1: EMAIL */}
                     <motion.div custom={0} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={cardVariants}>
-                        <div className="group relative bg-white rounded-2xl border border-[#0A2803]/10 p-8 md:p-10 h-full flex flex-col transition-all duration-500 overflow-hidden">
+                        <div className="group relative bg-white rounded-sm border border-[#0A2803]/10 p-8 md:p-10 h-full flex flex-col transition-all duration-500 overflow-hidden">
                             <div className="relative z-10 flex flex-col h-full">
                                 <div className="flex items-center gap-4 mb-6">
                                     <div className="w-12 h-12 bg-[#EDF2EC] text-[#5B8C51] rounded-full flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
@@ -59,7 +59,7 @@ export default function ContactDetailsSection() {
 
                     {/* CARD 2: PHONE */}
                     <motion.div custom={1} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={cardVariants}>
-                        <div className="group relative bg-white rounded-2xl border border-[#0A2803]/10 p-8 md:p-10 h-full flex flex-col transition-all duration-500 overflow-hidden">
+                        <div className="group relative bg-white rounded-sm border border-[#0A2803]/10 p-8 md:p-10 h-full flex flex-col transition-all duration-500 overflow-hidden">
                             <div className="relative z-10 flex flex-col h-full">
                                 <div className="flex items-center gap-4 mb-6">
                                     <div className="w-12 h-12 bg-[#EDF2EC] text-[#5B8C51] rounded-full flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
@@ -93,7 +93,7 @@ export default function ContactDetailsSection() {
 
                     {/* CARD 3: LOCATION */}
                     <motion.div custom={2} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={cardVariants}>
-                        <div className="group relative bg-white rounded-2xl border border-[#0A2803]/10 p-8 md:p-10 h-full flex flex-col transition-all duration-500 overflow-hidden">
+                        <div className="group relative bg-white rounded-sm border border-[#0A2803]/10 p-8 md:p-10 h-full flex flex-col transition-all duration-500 overflow-hidden">
                             <div className="relative z-10 flex flex-col h-full">
                                 <div className="flex items-center gap-4 mb-6">
                                     <div className="w-12 h-12 bg-[#EDF2EC] text-[#5B8C51] rounded-full flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300 flex-shrink-0">

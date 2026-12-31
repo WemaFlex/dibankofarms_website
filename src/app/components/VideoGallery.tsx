@@ -80,7 +80,7 @@ export default function VideoGallery() {
                             variants={cardVariants}
                         >
                             <div
-                                className="group relative w-full h-[250px] md:h-[280px] rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                                className="group relative w-full h-[250px] md:h-[280px] rounded-sm overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer"
                                 onClick={() => setActiveVideo(video.videoUrl)}
                             >
                                 {/* Thumbnail Image */}
@@ -104,7 +104,7 @@ export default function VideoGallery() {
 
                                 {/* Bottom Text */}
                                 <div className="absolute bottom-0 left-0 w-full p-5 transform transition-transform duration-500 translate-y-2 group-hover:translate-y-0">
-                                    <span className="inline-block px-3 py-1 bg-[#EDDD5E] text-[#0A2803] text-xs font-bold uppercase tracking-wide rounded-md mb-2 shadow-sm">
+                                    <span className="inline-block px-3 py-1 bg-[#EDDD5E] text-[#0A2803] text-xs font-bold uppercase tracking-wide rounded-sm mb-2 shadow-sm">
                                         {video.category}
                                     </span>
                                     <h6 className="text-white text-lg font-bold leading-tight">
@@ -133,7 +133,7 @@ export default function VideoGallery() {
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.95, opacity: 0 }}
                             transition={{ duration: 0.3, delay: 0.1 }}
-                            className="relative w-full max-w-5xl bg-black rounded-xl md:rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10"
+                            className="relative w-full max-w-5xl bg-black rounded-sm overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10"
                             onClick={(e) => e.stopPropagation()} // Prevent clicks on video from closing modal
                         >
 

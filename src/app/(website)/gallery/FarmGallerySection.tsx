@@ -65,7 +65,7 @@ export default function FarmGallerySection() {
                             variants={cardVariants}
                         >
                             <Link href={item.link} className="block group">
-                                <div className="relative h-[320px] sm:h-[380px] w-full rounded-2xl overflow-hidden transition-all duration-500">
+                                <div className="relative h-[320px] sm:h-[380px] w-full rounded-sm overflow-hidden transition-all duration-500">
 
                                     {/* Image */}
                                     <Image

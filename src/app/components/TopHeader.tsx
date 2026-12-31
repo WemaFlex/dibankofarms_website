@@ -2,10 +2,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MailOutlined, PhoneOutlined, FacebookFilled, YoutubeOutlined, WhatsAppOutlined, TikTokOutlined, InstagramOutlined } from "@ant-design/icons";
+import RotatingPhone from "./RotatingPhone";
 
 export default function TopHeader() {
     return (
-        <div className="hidden lg:block bg-[#FFF9E8] py-2">
+        <div className="hidden lg:block bg-[#FFF9E8] py-1.5">
             <div className="site-container">
                 <div className="flex items-center justify-between">
 
@@ -17,13 +18,13 @@ export default function TopHeader() {
                         </li>
                         <li className="flex items-center gap-2 hover:text-[#5B8C51] transition-colors">
                             <PhoneOutlined className="text-[#5B8C51] text-lg" />
-                            <a href="tel:+233244522879">+233 24 452 2879 / +233 540 765 641</a>
+                            <RotatingPhone />
                         </li>
                     </ul>
 
                     {/* Centered Desktop Logos */}
                     <Link href="/" className="flex items-center absolute left-1/2 -translate-x-1/2">
-                        <Image src="/assets/img/logo/black-logo-bottom.svg" alt="Bottom Logo" height={50} width={220} className="-ml-4 mt-2" />
+                        <Image src="/assets/img/logo/black-logo-bottom.svg" alt="Bottom Logo" height={50} width={220} className="-ml-4" />
                     </Link>
 
                     {/* Social Icons */}

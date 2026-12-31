@@ -77,7 +77,7 @@ export default function OperationsAndStandards() {
                             whileInView="visible"
                             viewport={{ once: true, margin: "-50px" }}
                             variants={fadeUpVariants}
-                            className="group bg-white rounded-2xl border border-[#0A2803]/10 p-8 text-center h-full flex flex-col items-center transition-all duration-500 hover:-translate-y-2 cursor-default"
+                            className="group bg-white rounded-sm border border-[#0A2803]/10 p-8 text-center h-full flex flex-col items-center transition-all duration-500 hover:-translate-y-2 cursor-default"
                         >
                             <div className="w-16 h-16 mb-6 bg-[#EDF2EC] group-hover:bg-[#5B8C51] text-[#5B8C51] group-hover:text-white rounded-full flex items-center justify-center text-3xl transition-colors duration-500">
                                 {op.icon}
@@ -122,7 +122,7 @@ export default function OperationsAndStandards() {
                                     whileInView="visible"
                                     viewport={{ once: true }}
                                     variants={fadeUpVariants}
-                                    className="flex items-start gap-4 p-4 rounded-xl hover:bg-white transition-all duration-300 border border-transparent hover:border-[#0A2803]/10"
+                                    className="flex items-start gap-4 p-4 rounded-sm hover:bg-white transition-all duration-300 border border-transparent hover:border-[#0A2803]/10"
                                 >
                                     <div className="w-12 h-12 bg-[#EDF2EC] text-[#5B8C51] rounded-full flex items-center justify-center text-xl flex-shrink-0 mt-1">
                                         {std.icon}
@@ -146,7 +146,7 @@ export default function OperationsAndStandards() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, margin: "-50px" }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] rounded-3xl overflow-hidden "
+                        className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] rounded-sm overflow-hidden "
                     >
                         <Image
                             src="/dsfassets/LiveStock2.jpeg"

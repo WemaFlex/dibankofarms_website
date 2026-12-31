@@ -52,7 +52,7 @@ export default function ContactSection() {
     };
 
     // Reusable styling for the form inputs
-    const inputClasses = "w-full bg-[#EDF2EC]/60 border border-transparent focus:border-[#5B8C51] focus:bg-white focus:ring-4 focus:ring-[#5B8C51]/15 rounded-2xl px-6 py-4 text-[#0A2803] font-medium placeholder:text-[#5C6672]/60 outline-none transition-all duration-300";
+    const inputClasses = "w-full bg-[#EDF2EC]/60 border border-transparent focus:border-[#5B8C51] focus:bg-white focus:ring-4 focus:ring-[#5B8C51]/15 rounded-sm px-6 py-4 text-[#0A2803] font-medium placeholder:text-[#5C6672]/60 outline-none transition-all duration-300";
 
     return (
         <section className="relative section-space bg-white overflow-hidden" ref={sectionRef}>
@@ -206,7 +206,7 @@ export default function ContactSection() {
 
                     {/* RIGHT SIDE: Image */}
                     <div className={`transition-all duration-1000 delay-300 transform ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-16"}`}>
-                        <div className="relative w-full h-[500px] lg:h-[750px] rounded-[32px] overflow-hidden group">
+                        <div className="relative w-full h-[500px] lg:h-[750px] rounded-sm overflow-hidden group">
                             <Image
                                 src="/dsfassets/Generalimg2.jpeg"
                                 alt="Farmer Holding Crops"

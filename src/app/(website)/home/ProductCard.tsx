@@ -66,7 +66,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-40px" }}
-            className="group h-full flex flex-col !bg-white rounded-2xl border border-[#0A2803]/10 transition-all duration-500 overflow-hidden cursor-pointer hover:-translate-y-2"
+            className="group h-full flex flex-col !bg-white rounded-sm border border-[#0A2803]/10 transition-all duration-500 overflow-hidden cursor-pointer hover:-translate-y-2"
         >
             {/* IMAGE SECTION */}
             <div className="relative h-[240px] w-full overflow-hidden !bg-white bg-[#F9FCF8] flex items-center justify-center">
@@ -85,18 +85,18 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
                 {/* Floating Badges Stack (Respects Mongoose 'badge' field) */}
                 <div className="absolute top-4 left-4 flex flex-col gap-1.5 z-10 pointer-events-none">
                     {isOutOfStock ? (
-                        <span className="bg-red-500 text-white text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-md ">
+                        <span className="bg-red-500 text-white text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-sm ">
                             Sold Out
                         </span>
                     ) : (
                         <>
                             {badge && (
-                                <span className="bg-[#5B8C51] text-white text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-md ">
+                                <span className="bg-[#5B8C51] text-white text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-sm ">
                                     {badge}
                                 </span>
                             )}
                             {discount && (
-                                <span className="bg-[#EDDD5E] text-[#0A2803] text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-md ">
+                                <span className="bg-[#EDDD5E] text-[#0A2803] text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-sm ">
                                     {discount}
                                 </span>
                             )}

@@ -58,7 +58,7 @@ export default function WhatWeDoSection() {
                             variants={cardVariants}
                         >
                             <div className="group">
-                                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+                                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm">
                                     <Image
                                         src={service.image}
                                         alt={service.title}

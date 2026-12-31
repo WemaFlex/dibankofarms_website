@@ -94,7 +94,7 @@ export default function AboutUsSection() {
                     {/* RIGHT CONTENT */}
                     <div className="lg:col-span-5 relative mt-8 lg:mt-0">
                         {/* Commitment Box */}
-                        <div className={`relative z-20 bg-[#FFF9E8] rounded-2xl p-8 mb-6 transition-all duration-1000 delay-300 transform ${isVisible ? "opacity-100 scale-100 animate-float-y" : "opacity-0 scale-95"}`}>
+                        <div className={`relative z-20 bg-[#FFF9E8] rounded-sm p-8 mb-6 transition-all duration-1000 delay-300 transform ${isVisible ? "opacity-100 scale-100 animate-float-y" : "opacity-0 scale-95"}`}>
                             <p className="font-bold text-[#0A2803] text-sm mb-1">Our Commitment</p>
                             <h2 className="text-5xl font-bold text-[#0A2803] mb-3 flex items-baseline">
                                 <CountUp end={100} duration={2.5} enableScrollSpy scrollSpyOnce />%
@@ -106,7 +106,7 @@ export default function AboutUsSection() {
                         </div>
 
                         {/* Farm Image */}
-                        <div className={`relative z-0 w-full h-[380px] lg:h-[420px] rounded-2xl overflow-hidden transition-all duration-1000 delay-200 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
+                        <div className={`relative z-0 w-full h-[380px] lg:h-[420px] rounded-sm overflow-hidden transition-all duration-1000 delay-200 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
                             <Image
                                 src="/dsfassets/images/PHOTO-2026-07-04-15-08-53.jpg"
                                 alt="Dibanko Salifu Farm"
