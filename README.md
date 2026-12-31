@@ -39,7 +39,7 @@ Build settings in Cloudflare (**Workers & Pages** > `dibankofarms-website` > **S
 
 | Setting | Value |
 |---|---|
-| Repository | `WemaFlex/dibankosalifufarms` |
+| Repository | `WemaFlex/dibankofarms_website` |
 | Production branch | `main` |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
