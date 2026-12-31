@@ -10,9 +10,18 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // Form email addresses. RESEND_API_KEY is a secret, set in Cloudflare, never here.
+  // Slows bursts to /api/forms from one address. Counts are approximate and per location.
+  "ratelimits": [
+    {
+      "name": "FORM_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+  // Form email addresses. RESEND_API_KEY and TURNSTILE_SECRET_KEY are secrets, set in Cloudflare, never here.
   "vars": {
     "CONTACT_TO_EMAIL": "info@dibankofarms.com",
-    "CONTACT_FROM_EMAIL": "forms@dibankofarms.com"
+    "CONTACT_FROM_EMAIL": "forms@dibankofarms.com",
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAHK1xLAvJYv1IRS7"
   }
 }

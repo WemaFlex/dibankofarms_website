@@ -5,23 +5,38 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button, Input, Space } from "antd";
 import { useMutation } from "@tanstack/react-query";
-import { FormSubmitError, submitForm } from "@/actions/forms";
+import { FormSubmitError, RATE_LIMIT_MESSAGE, SECURITY_MESSAGE, submitForm } from "@/actions/forms";
+import Turnstile from "./Turnstile";
 import { EnvironmentFilled, MailFilled, PhoneFilled, FacebookFilled, YoutubeOutlined, InstagramOutlined, TikTokOutlined, WhatsAppOutlined } from "@ant-design/icons";
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
     const [email, setEmail] = useState("");
+    const [isCheckShown, setIsCheckShown] = useState(false);
+    const [token, setToken] = useState("");
+    const [attempt, setAttempt] = useState(0);
+    const [isMissingToken, setIsMissingToken] = useState(false);
     const { mutate, isPending, isSuccess, isError, error } = useMutation({
         mutationFn: submitForm,
         networkMode: "always",
     });
     const isInvalidEmail = error instanceof FormSubmitError && error.fields.includes("email");
+    const failReason = error instanceof FormSubmitError ? error.reason : undefined;
 
     const handleSubscribe = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (isPending) return;
+        setIsCheckShown(true);
+        setIsMissingToken(!token);
+        if (!token) return;
         const website = String(new FormData(e.currentTarget).get("website") ?? "");
-        mutate({ form: "newsletter", email, website }, { onSuccess: () => setEmail("") });
+        mutate({ form: "newsletter", email, website, token }, {
+            onSuccess: () => setEmail(""),
+            onSettled: () => {
+                setToken("");
+                setAttempt((count) => count + 1);
+            },
+        });
     };
 
     return (
@@ -46,6 +61,7 @@ export default function Footer() {
                                     name="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
+                                    onFocus={() => setIsCheckShown(true)}
                                     placeholder="Your email address"
                                     aria-label="Your email address"
                                     aria-invalid={isInvalidEmail}
@@ -57,13 +73,24 @@ export default function Footer() {
                                 </Button>
                             </Space.Compact>
                             <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                            {/* Security check, loaded once the visitor uses the form */}
+                            {isCheckShown && (
+                                <div className="mt-3">
+                                    <Turnstile key={attempt} action="newsletter" theme="dark" onToken={setToken} />
+                                </div>
+                            )}
                             <div role="status" className="text-[#EDDD5E] font-bold">
-                                {isSuccess && <p className="mt-3">Thank you for subscribing.</p>}
+                                {isSuccess && !isMissingToken && <p className="mt-3">Thank you for subscribing.</p>}
                             </div>
-                            {isError && (
+                            {isMissingToken && <p role="alert" className="mt-3 text-red-300 font-bold">{SECURITY_MESSAGE}</p>}
+                            {isError && !isMissingToken && (
                                 <p role="alert" className="mt-3 text-red-300 font-bold">
                                     {isInvalidEmail ? (
                                         "Please enter a valid email address."
+                                    ) : failReason === "security" ? (
+                                        SECURITY_MESSAGE
+                                    ) : failReason === "rate-limit" ? (
+                                        RATE_LIMIT_MESSAGE
                                     ) : (
                                         <>Sorry, we could not sign you up. Please try again, or email us at <a href="mailto:info@dibankofarms.com" className="underline">info@dibankofarms.com</a>.</>
                                     )}

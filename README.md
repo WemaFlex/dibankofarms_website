@@ -66,8 +66,24 @@ The Worker needs a Resend API key with permission to send from `dibankofarms.com
 The addresses are `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`, set under `vars` in
 `wrangler.jsonc`. The same names in `.env.local` override them locally.
 
-Never give the key a `NEXT_PUBLIC_` name or put it in `.env.production`: both end up
-in the browser bundle or the repository.
+### Spam protection
+
+Both forms show a Cloudflare Turnstile security check, and the Worker verifies it before
+sending any email. The Worker also limits each address to about 5 requests a minute, set
+under `ratelimits` in `wrangler.jsonc`.
+
+| Name | Production | Local (`.env.local`) |
+|---|---|---|
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (public) | `.env.production` | `1x00000000000000000000AA` |
+| `TURNSTILE_SECRET_KEY` (secret) | Worker secret, set like `RESEND_API_KEY` | `1x0000000000000000000000000000000AA` |
+
+The local values are Cloudflare's public test keys, which always pass. Never use them in
+production. The real pair comes from **Turnstile** in the Cloudflare dashboard, for the
+hostname `dibankofarms.com`. The two keys must belong to the same widget, and without the
+secret the live forms stop sending.
+
+Never give a secret a `NEXT_PUBLIC_` name or put it in `.env.production`: both end up in
+the browser bundle or the repository.
 
 `npm run dev` does not run the Worker, so the forms show their error message there.
 Use `npm run build` and `npx wrangler dev` to test them. With a key in `.env.local`,

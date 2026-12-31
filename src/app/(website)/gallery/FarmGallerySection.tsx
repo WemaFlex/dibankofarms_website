@@ -48,7 +48,7 @@ export default function FarmGallerySection() {
                 >
                     <span className="section-label is-centered"><Image src="/assets/img/sub-title.svg" alt="" width={18} height={18} /> Inside Dibanko Salifu Farms</span>
                     <h2 className="section-title">
-                        A Peak Into Our Farm
+                        A Peek Into Our Farm
                     </h2>
                 </motion.div>
 

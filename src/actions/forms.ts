@@ -6,16 +6,24 @@ export interface ContactFormData {
   subject: string;
   message: string;
   website: string;
+  token: string;
 }
 
 export interface NewsletterFormData {
   form: "newsletter";
   email: string;
   website: string;
+  token: string;
 }
 
+export const SECURITY_MESSAGE = "Please complete the security check and try again.";
+export const RATE_LIMIT_MESSAGE = "Too many attempts. Please wait a minute and try again.";
+
 export class FormSubmitError extends Error {
-  constructor(public readonly fields: string[]) {
+  constructor(
+    public readonly fields: string[],
+    public readonly reason?: "security" | "rate-limit"
+  ) {
     super("The form could not be submitted");
   }
 }
@@ -30,6 +38,8 @@ export const submitForm = async (
   });
   if (res.ok) return;
 
-  const body: { fields?: string[] } = await res.json().catch(() => ({}));
-  throw new FormSubmitError(body.fields ?? []);
+  const body: { fields?: string[]; reason?: FormSubmitError["reason"] } = await res
+    .json()
+    .catch(() => ({}));
+  throw new FormSubmitError(body.fields ?? [], body.reason);
 };

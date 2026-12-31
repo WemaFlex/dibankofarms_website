@@ -3,6 +3,8 @@ interface Env {
   CONTACT_TO_EMAIL: string;
   CONTACT_FROM_EMAIL: string;
   RESEND_API_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
+  FORM_RATE_LIMITER: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }
 
 interface FieldRule {
@@ -81,6 +83,39 @@ function buildEmail(form: unknown, values: Record<string, string>, env: Env) {
   };
 }
 
+const MAX_TOKEN_LENGTH = 2048;
+
+interface SiteverifyResult {
+  success: boolean;
+  action?: string;
+  "error-codes"?: string[];
+  metadata?: { result_with_testing_key?: boolean };
+}
+
+async function checkToken(
+  token: string,
+  form: unknown,
+  secret: string
+): Promise<"passed" | "rejected" | "unavailable"> {
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ secret, response: token }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    const result: SiteverifyResult = await res.json();
+    // Cloudflare's test keys return no action. A real secret never sets this flag.
+    const isRightForm = result.action === form || result.metadata?.result_with_testing_key === true;
+    if (result.success === true && isRightForm) return "passed";
+    console.error("forms: Turnstile rejected the token", result["error-codes"]);
+    return "rejected";
+  } catch {
+    console.error("forms: Turnstile could not be reached");
+    return "unavailable";
+  }
+}
+
 async function sendEmail(email: object, apiKey: string): Promise<boolean> {
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -102,6 +137,10 @@ async function sendEmail(email: object, apiKey: string): Promise<boolean> {
 }
 
 async function handleForm(request: Request, env: Env): Promise<Response> {
+  const visitor = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  const { success: isWithinLimit } = await env.FORM_RATE_LIMITER.limit({ key: visitor });
+  if (!isWithinLimit) return json(429, { ok: false, reason: "rate-limit" });
+
   let input: unknown;
   try {
     input = await request.json();
@@ -126,6 +165,18 @@ async function handleForm(request: Request, env: Env): Promise<Response> {
     console.error("forms: RESEND_API_KEY is not set");
     return json(500, { ok: false });
   }
+  if (!env.TURNSTILE_SECRET_KEY) {
+    console.error("forms: TURNSTILE_SECRET_KEY is not set");
+    return json(500, { ok: false });
+  }
+
+  const { token } = body;
+  if (typeof token !== "string" || !token || token.length > MAX_TOKEN_LENGTH) {
+    return json(403, { ok: false, reason: "security" });
+  }
+  const check = await checkToken(token, body.form, env.TURNSTILE_SECRET_KEY);
+  if (check === "unavailable") return json(502, { ok: false });
+  if (check === "rejected") return json(403, { ok: false, reason: "security" });
 
   const sent = await sendEmail(buildEmail(body.form, values, env), env.RESEND_API_KEY);
   return sent ? json(200, { ok: true }) : json(502, { ok: false });

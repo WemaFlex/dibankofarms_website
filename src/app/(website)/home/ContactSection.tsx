@@ -5,11 +5,15 @@ import Image from "next/image";
 import { Button } from "antd";
 import { SendOutlined } from "@ant-design/icons";
 import { useMutation } from "@tanstack/react-query";
-import { FormSubmitError, submitForm, type ContactFormData } from "@/actions/forms";
+import { FormSubmitError, RATE_LIMIT_MESSAGE, SECURITY_MESSAGE, submitForm, type ContactFormData } from "@/actions/forms";
+import Turnstile from "@/app/components/Turnstile";
 
 export default function ContactSection() {
     const [isVisible, setIsVisible] = useState(false);
     const sectionRef = useRef<HTMLDivElement>(null);
+    const [token, setToken] = useState("");
+    const [attempt, setAttempt] = useState(0);
+    const [isMissingToken, setIsMissingToken] = useState(false);
 
     useEffect(() => {
         const observer = new IntersectionObserver(([entry]) => {
@@ -29,13 +33,22 @@ export default function ContactSection() {
         networkMode: "always",
     });
     const invalidFields = error instanceof FormSubmitError ? error.fields : [];
+    const failReason = error instanceof FormSubmitError ? error.reason : undefined;
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (isPending) return;
+        setIsMissingToken(!token);
+        if (!token) return;
         const form = e.currentTarget;
-        const fields = Object.fromEntries(new FormData(form)) as Omit<ContactFormData, "form">;
-        mutate({ form: "contact", ...fields }, { onSuccess: () => form.reset() });
+        const fields = Object.fromEntries(new FormData(form)) as Omit<ContactFormData, "form" | "token">;
+        mutate({ form: "contact", ...fields, token }, {
+            onSuccess: () => form.reset(),
+            onSettled: () => {
+                setToken("");
+                setAttempt((count) => count + 1);
+            },
+        });
     };
 
     // Reusable styling for the form inputs
@@ -149,6 +162,11 @@ export default function ContactSection() {
                             {/* Spam trap: people never see this field, so only bots fill it */}
                             <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
+                            {/* Security check, loaded when the section comes into view */}
+                            <div className="min-h-[65px]">
+                                {isVisible && <Turnstile key={attempt} action="contact" theme="light" onToken={setToken} />}
+                            </div>
+
                             {/* Submit Button */}
                             <div
                                 className={`mt-2 transition-all duration-700 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
@@ -167,12 +185,17 @@ export default function ContactSection() {
                             </div>
 
                             <div role="status" className="text-[#0A2803] font-bold">
-                                {isSuccess && "Thank you. Your message has been sent and our team will get back to you soon."}
+                                {isSuccess && !isMissingToken && "Thank you. Your message has been sent and our team will get back to you soon."}
                             </div>
-                            {isError && (
+                            {isMissingToken && <p role="alert" className="text-red-700 font-bold">{SECURITY_MESSAGE}</p>}
+                            {isError && !isMissingToken && (
                                 <p role="alert" className="text-red-700 font-bold">
                                     {invalidFields.length > 0 ? (
                                         <>Please check these fields and try again: {invalidFields.join(", ")}.</>
+                                    ) : failReason === "security" ? (
+                                        SECURITY_MESSAGE
+                                    ) : failReason === "rate-limit" ? (
+                                        RATE_LIMIT_MESSAGE
                                     ) : (
                                         <>Sorry, your message could not be sent. Please try again, or email us at <a href="mailto:info@dibankofarms.com" className="underline">info@dibankofarms.com</a>.</>
                                     )}
