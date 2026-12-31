@@ -84,8 +84,8 @@ export default function ContactDetailsSection() {
                                     </p>
                                     <p className="text-[#5C6672] font-medium text-lg flex items-center gap-2">
                                         <FaWhatsapp className="text-[#25D366] text-xl" />
-                                        <a href="https://wa.me/233244522879" target="_blank" rel="noopener noreferrer" className="hover:text-[#5B8C51] transition-colors duration-300">
-                                            +233 24 452 2879
+                                        <a href="https://wa.me/233559563110" target="_blank" rel="noopener noreferrer" className="hover:text-[#5B8C51] transition-colors duration-300">
+                                            +233 55 956 3110
                                         </a>
                                     </p>
                                 </div>

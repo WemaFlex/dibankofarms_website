@@ -113,7 +113,7 @@ export default function HeroSection() {
                                             </p>
 
                                             <div className={`flex flex-col sm:flex-row gap-4 justify-center ${slideUp} delay-[1100ms]`}>
-                                                <Link href="/shop">
+                                                <Link href="https://shop.dibankofarms.com/shop">
                                                     <Button type="primary" size="large" className="bg-[#5B8C51] hover:!bg-[#0A2803] border-none px-8 h-14 rounded-full text-base flex items-center gap-2 font-bold shadow-lg">
                                                         View Our Feeds <ArrowRightOutlined />
                                                     </Button>

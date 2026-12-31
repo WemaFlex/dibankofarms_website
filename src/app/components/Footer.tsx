@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Input } from "antd";
-import { EnvironmentFilled, MailFilled, PhoneFilled, FacebookFilled, YoutubeOutlined } from "@ant-design/icons";
+import { EnvironmentFilled, MailFilled, PhoneFilled, FacebookFilled, YoutubeOutlined, InstagramOutlined, TikTokOutlined, WhatsAppOutlined } from "@ant-design/icons";
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
@@ -98,6 +98,9 @@ export default function Footer() {
                     <div className="flex items-center gap-6 text-xl">
                         <a href="https://www.facebook.com/dibanksalifufarms" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><FacebookFilled /></a>
                         <a href="https://www.youtube.com/@dibankofarms" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><YoutubeOutlined /></a>
+                        <a href="https://www.instagram.com/dibankosalifufarms" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><InstagramOutlined /></a>
+                        <a href="https://www.tiktok.com/@dibankosalifu" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><TikTokOutlined /></a>
+                        <a href="https://wa.me/233559563110" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><WhatsAppOutlined /></a>
                     </div>
                 </div>
             </div>

@@ -183,7 +183,7 @@ export default function FaqSection() {
                             <Link href="mailto:dibankosalifu@gmail.com" className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full font-bold bg-[#5B8C51] hover:bg-[#48703f] text-white transition-all duration-300 text-sm">
                                 <FaEnvelope size={12} /> Send Email
                             </Link>
-                            <a href="https://wa.me/233244522879" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full font-bold bg-[#25D366] hover:bg-[#1ebd57] text-white transition-all duration-300 text-sm">
+                            <a href="https://wa.me/233559563110" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full font-bold bg-[#25D366] hover:bg-[#1ebd57] text-white transition-all duration-300 text-sm">
                                 <Space><FaWhatsapp size={16} /> WhatsApp Us</Space>
                             </a>
                         </div>

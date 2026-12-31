@@ -119,7 +119,7 @@ export default function OurStorySection() {
 
                         {/* CTA Button */}
                         <motion.div custom={3} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariants}>
-                            <Link href="/shop">
+                            <Link href="https://shop.dibankofarms.com/shop">
                                 <Button type="primary" size="large" className="bg-[#5B8C51] hover:!bg-[#0A2803] border-none px-8 h-14 rounded-full text-base flex items-center gap-2 font-bold shadow-lg transition-transform hover:-translate-y-1 w-max">
                                     Explore Our Products <FaArrowRight />
                                 </Button>

@@ -1,7 +1,7 @@
 "use client"
 import Image from "next/image";
 import Link from "next/link";
-import { MailOutlined, PhoneOutlined, FacebookFilled, YoutubeOutlined } from "@ant-design/icons";
+import { MailOutlined, PhoneOutlined, FacebookFilled, YoutubeOutlined, WhatsAppOutlined, TikTokOutlined, InstagramOutlined } from "@ant-design/icons";
 
 export default function TopHeader() {
     return (
@@ -30,6 +30,9 @@ export default function TopHeader() {
                     <div className="flex items-center gap-4 text-lg text-[#404A3D]">
                         <a href="https://www.facebook.com/dibanksalifufarms" target="_blank" rel="noreferrer" className="hover:text-[#5B8C51] transition-colors"><FacebookFilled /></a>
                         <a href="https://www.youtube.com/@dibankofarms" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><YoutubeOutlined /></a>
+                        <a href="https://www.instagram.com/dibankosalifufarms" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><InstagramOutlined /></a>
+                        <a href="https://www.tiktok.com/@dibankosalifu" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><TikTokOutlined /></a>
+                        <a href="https://wa.me/233559563110" target="_blank" rel="noreferrer" className="hover:text-[#EDDD5E] transition-colors"><WhatsAppOutlined /></a>
                     </div>
 
                 </div>
