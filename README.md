@@ -29,8 +29,24 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The site is a static export served by a Cloudflare Worker, configured in
+`wrangler.jsonc`. Cloudflare builds and deploys it on every push to `main`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Build settings in Cloudflare (**Workers & Pages** > `dibankofarms-website` > **Settings** >
+**Builds**):
+
+| Setting | Value |
+|---|---|
+| Repository | `WemaFlex/dibankosalifufarms` |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+Public build values live in `.env.production`. Do not deploy from a local machine:
+`.env.local` overrides those values and can bake a localhost API address into the
+live site.
+
+To preview the build on the Workers runtime, run `npm run build`, then
+`npx wrangler dev`.
